@@ -9,7 +9,7 @@ type Rec = { type: AlertDocType; kind: AppNotification["recordKind"]; id: string
 export const LINKS: Record<string, Partial<Record<AppNotification["recordKind"], string>>> = {
   hr: { worker: "/hr/documents" },
   fleet: { vehicle: "/fleet/documents", lessor: "/fleet/lessors" },
-  finance: { contract: "/finance/contracts" },
+  operations: { contract: "/operations/contracts" },
   housing: { building: "/housing/leases", stay: "/housing/stays" },
 };
 export const linkFor = (role: string, kind: AppNotification["recordKind"]) => LINKS[role]?.[kind] ?? "/admin/watchlist";
@@ -68,5 +68,5 @@ export function seedNotificationsAndEmails(): { notifications: AppNotification[]
 
 export const seedCredentialEmails = (): OutboxEmail[] => [
   { id: "eml-c0001", to: "noor.alqattan@ithc.example", recipientRole: "hr", kind: "credentials", status: "simulated_sent", sentAt: "2026-11-08 10:12", subject: "Your ITHC Fleet Platform account", body: "Hello Noor,\nYour account has been created.\nUsername: noor.alqattan-0101\nTemporary password: (sent in this email in the live system)\nYou must change it at first login. It expires on 2026-11-11 and works once." },
-  { id: "eml-c0002", to: "hessa.alotaibi@ithc.example", recipientRole: "finance", kind: "credentials", status: "simulated_sent", sentAt: "2026-10-30 14:40", subject: "Your ITHC Fleet Platform account", body: "Hello Hessa,\nYour account has been created.\nUsername: hessa.alotaibi-0102\nTemporary password: (sent in this email in the live system)\nYou must change it at first login. It expired on 2026-11-02 unused." },
+  { id: "eml-c0002", to: "hessa.alotaibi@ithc.example", recipientRole: "operations", kind: "credentials", status: "simulated_sent", sentAt: "2026-10-30 14:40", subject: "Your ITHC Fleet Platform account", body: "Hello Hessa,\nYour account has been created.\nUsername: hessa.alotaibi-0102\nTemporary password: (sent in this email in the live system)\nYou must change it at first login. It expired on 2026-11-02 unused." },
 ];

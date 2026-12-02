@@ -15,6 +15,6 @@ export const DOC_LABEL: Record<AlertDocType, string> = {
 export const OWNER_ROLE: Record<AlertDocType, string> = {
   civil_id: "hr", licence: "hr", passport: "hr", visa: "hr", health_card: "hr",
   vehicle_insurance: "fleet", vehicle_registration: "fleet", lessor_contract: "fleet",
-  client_contract: "finance", building_contract: "housing", stay_contract: "housing",
+  client_contract: "operations", building_contract: "housing", stay_contract: "housing",
 };
-export const NOTIFICATION_ROLES = ["admin", "finance", "fleet", "hr", "housing"] as const;
+export const NOTIFICATION_ROLES = ["admin", "operations", "fleet", "hr", "housing"] as const;

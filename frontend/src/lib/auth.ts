@@ -17,8 +17,6 @@ export const DEMO_USERS: Record<string, DemoUser> = {
   ceo: { roleSlug: "ceo", name: "Khalid Al-Mutairi", username: "khalid.almutairi-0001", email: "ceo@demo.ithc", companyIds: ["cmp-ithc"] },
   admin: { roleSlug: "admin", name: "Mariam Al-Hajri", username: "mariam.alhajri-0002", email: "admin@demo.ithc", companyIds: ["cmp-ithc"] },
   operations: { roleSlug: "operations", name: "Faisal Al-Dosari", username: "faisal.aldosari-0003", email: "ops@demo.ithc", companyIds: ["cmp-ithc"] },
-  finance: { roleSlug: "finance", name: "Layla Hamdan", username: "layla.hamdan-0004", email: "finance@demo.ithc", companyIds: ["cmp-ithc"] },
-  payroll: { roleSlug: "payroll", name: "Reem Al-Failakawi", username: "reem.alfailakawi-0005", email: "payroll@demo.ithc", companyIds: ["cmp-ithc"] },
   fleet: { roleSlug: "fleet", name: "Jassim Behbehani", username: "jassim.behbehani-0006", email: "fleet@demo.ithc", companyIds: ["cmp-ithc"] },
   hr: { roleSlug: "hr", name: "Dalal Al-Ajmi", username: "dalal.alajmi-0007", email: "hr@demo.ithc", companyIds: ["cmp-ithc"] },
   client: { roleSlug: "client", name: "Hamad Al-Rashidi", username: "hamad.alrashidi-0008", email: "client@demo.ithc", companyIds: ["cmp-ithc"] },

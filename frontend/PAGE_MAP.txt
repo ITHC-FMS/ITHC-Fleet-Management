@@ -33,20 +33,20 @@ operations/imports	operations/imports	rw	5req	Data Import & Export
 operations/reports	operations/reports	rw	10req	Reports
 operations/performance	operations/performance	rw	7req	Marketplace Performance
 operations/workers	operations/workers	RO	11req	Workers (read-only)
-finance/home	-	rw	6req	Home — Commercial Overview
-finance/contracts	operations/contracts	rw	14req	Clients & Contracts
-finance/signed	-	rw	4req	Signed Opportunities
-finance/revenue	operations/revenue	rw	11req	Revenue Engine
-finance/cash	operations/cash	rw	4req	Cash Collection
-finance/reconciliation	-	rw	5req	Client Invoice Reconciliation
-finance/costs	-	rw	6req	Costs
-finance/documents	-	rw	5req	Contract Documents
-finance/notifications	-	rw	7req	Notifications
-payroll/home	-	rw	5req	Home — Payroll Overview
-payroll/payroll	operations/payroll	rw	20req	Payroll Run
-payroll/advances	operations/advances	rw	6req	Advances & Deductions
-payroll/pay-parameters	-	rw	6req	Pay Parameters
-payroll/payroll-config	operations/payroll-config	rw	4req	Payroll Configuration
+operations/commercial-overview	-	rw	6req	Commercial Overview
+operations/contracts	-	rw	14req	Clients & Contracts
+operations/signed	-	rw	4req	Signed Opportunities
+operations/revenue	-	rw	11req	Revenue Engine
+operations/cash	-	rw	4req	Cash Collection
+operations/reconciliation	-	rw	5req	Client Invoice Reconciliation
+operations/costs	-	rw	6req	Costs
+operations/documents	-	rw	5req	Contract Documents
+operations/notifications	-	rw	7req	Notifications
+operations/payroll-overview	-	rw	5req	Payroll Overview
+operations/payroll	-	rw	20req	Payroll Run
+operations/advances	-	rw	6req	Advances & Deductions
+operations/pay-parameters	-	rw	6req	Pay Parameters
+operations/payroll-config	-	rw	4req	Payroll Configuration
 fleet/home	-	rw	7req	Home — Fleet Overview
 fleet/vehicles	operations/vehicles	rw	16req	Vehicles
 fleet/lessors	-	rw	9req	Lessors & Lessor Contracts

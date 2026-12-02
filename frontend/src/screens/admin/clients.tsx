@@ -54,7 +54,7 @@ export default function ClientsScreen({ readOnly, editedBy }: ScreenProps) {
       await clients.save({ id, name: f.name.trim(), legalName: f.legalName.trim(), model: f.type, contactName: f.contactName.trim(), contactPhone: f.contactPhone.trim() });
       await clientMeta.save({ id, active: true, type: f.type, linkedSites: sites, version: 1 });
       await audit({ actor, entity: "client", entityId: id, action: "Client added", detail: `${f.name.trim()}, legal entity ${f.legalName.trim()}` });
-      banner.ok(`${f.name.trim()} added. Finance adds contracts and rates.`);
+      banner.ok(`${f.name.trim()} added. The Operations Manager adds contracts and rates.`);
     } else {
       const r = edit as Row;
       if (!f.reason.trim()) return setErr("A reason is required for an edit.");
@@ -71,7 +71,7 @@ export default function ClientsScreen({ readOnly, editedBy }: ScreenProps) {
   const toggle = async (r: Row) => {
     if (!f.reason.trim()) return setErr("Give a reason to deactivate or reactivate.");
     if (!stillCurrent(clientMeta.getSync(r.id) ?? r.meta, opened)) return setErr(CONFLICT);
-    if (r.meta.active && r.contractCount > 0) return setErr(`${r.contractCount} active contract(s) exist. Finance must end them before the client can be deactivated.`);
+    if (r.meta.active && r.contractCount > 0) return setErr(`${r.contractCount} active contract(s) exist. The Operations Manager must end them before the client can be deactivated.`);
     await clientMeta.save({ ...r.meta, active: !r.meta.active, deactivatedReason: r.meta.active ? f.reason : undefined, version: r.meta.version + 1 });
     await audit({ actor, entity: "client", entityId: r.id, action: r.meta.active ? "Client deactivated" : "Client reactivated", detail: r.name, reason: f.reason });
     setEdit(null);
@@ -90,7 +90,7 @@ export default function ClientsScreen({ readOnly, editedBy }: ScreenProps) {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Clients" description="Customer platforms and brands. Contracts, rates and revenue are managed by Finance / Commercial." actions={!readOnly && <Button onClick={() => open("new")}><Plus /> Add client</Button>} />
+      <PageHeader title="Clients" description="Customer platforms and brands. Contracts, rates and revenue are managed by the Operations Manager." actions={!readOnly && <Button onClick={() => open("new")}><Plus /> Add client</Button>} />
       {readOnly && <ReadOnlyBanner editedBy={editedBy} />}
       {banner.msg && <Notice tone={banner.msg.tone}>{banner.msg.text}</Notice>}
       <Tabs tabs={[
@@ -114,7 +114,7 @@ export default function ClientsScreen({ readOnly, editedBy }: ScreenProps) {
               <span>{cur.meta.active ? `${cur.contractCount} active contract(s)` : `Deactivated: ${cur.meta.deactivatedReason ?? ""}`}</span>
               <Button type="button" variant={cur.meta.active ? "destructive" : "outline"} onClick={() => toggle(cur)}>{cur.meta.active ? "Deactivate" : "Reactivate"}</Button>
             </div>
-            <Link href="/finance/contracts" className="text-sm underline">Open contracts and rates (Finance)</Link>
+            <Link href="/operations/contracts" className="text-sm underline">Open contracts and rates (Operations)</Link>
           </>
         )}
       </FormSheet>

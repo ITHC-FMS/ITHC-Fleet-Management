@@ -12,9 +12,9 @@ export const complianceWatchlist: ModulePage = {
     r("Includes worker documents, vehicle documents, contract documents and lease documents", "§5.3a, decision"),
     r("Tiered expiry alerting with configurable tiers (reference: civil ID and licence 30 days; passport, visa, health card 60 days)", "§7.1a"),
     r("DocumentAlert is derived, not stored", "§5.3a"),
-    r("Vehicle, contract and lease items link to Fleet, Finance and Housing for action", ROLES_DOC),
+    r("Vehicle, contract and lease items link to Fleet, Operations and Housing for action", ROLES_DOC),
     r("Notification centre for alerts, in the app and by email (moved from P2 to Phase 1)", "§10.1, decision"),
-    r("Owners notified: HR for workers, Housing Manager for buildings and stays, Finance / Commercial Manager for client contracts, Fleet Manager for lessor contracts", "decision"),
+    r("Owners notified: HR for workers, Housing Manager for buildings and stays, Operations Manager for client contracts, Fleet Manager for lessor contracts", "decision"),
   ],
   future: [],
   shell: {
@@ -49,7 +49,7 @@ export const hr: Role = {
     pick("operations", "workers", {
       extraFuture: ["WhatsApp delivery of worker credentials, which can be added later"],
       extra: [
-        r("Initial pay parameters entered at onboarding; later changes are made by the Payroll Manager", "decision"),
+        r("Initial pay parameters entered at onboarding; later changes are made by the Operations Manager", "decision"),
         r("Hiring of drivers for leased vehicles with compliance checks", "Roles doc p.1"),
         r("When a worker's contract or document expires, HR chooses one action: Renew, Block or Terminate contract", "decision"),
         r("Nothing blocks automatically; blocking is a manual decision", "decision"),

@@ -98,7 +98,7 @@ export const client: Role = {
         r("Contract versions and end dates drive the calendar", "§5.4", "p1"),
         r("Each renewal shows the heads at stake under that contract", "§7.14", "p1"),
         r("Each renewal links to the contract and its seat-fill", "§7.14", "p1"),
-        r("Finance / Commercial Manager is notified, in the app and by email, before a client contract expires", "decision", "p1"),
+        r("Operations Manager is notified, in the app and by email, before a client contract expires", "decision", "p1"),
       ],
       future: [],
       shell: { columns: ["Month", "Contract", "Client", "Renewal date", "Heads"] },

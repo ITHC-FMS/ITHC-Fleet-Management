@@ -101,7 +101,7 @@ export function NewContractSheet({ open, onClose, role, initialSig }: { open: bo
   return (
     <FormSheet wide open={open} onOpenChange={(o) => !o && onClose()} title="New contract" description="Creates version 1. Later rate changes create new versions." onSubmit={submit} submitLabel="Create contract">
       {err && <Notice tone="bad">{err}</Notice>}
-      {role === "finance" && (
+      {role === "operations" && (
         <Field label="From signed opportunity (optional)" hint="Carries over client, type, heads, revenue per head and start date.">
           <Select value={f.sig} onChange={(e) => fromSigned(e.target.value)}>
             <option value="">None, enter manually</option>

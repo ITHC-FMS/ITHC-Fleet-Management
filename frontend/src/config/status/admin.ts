@@ -24,7 +24,7 @@ export const adminStatus: StatusMap = {
     5: "Opening advance balances are totalled on the load record; not posted to the Advances ledger",
   }),
   "admin/notifications": built({ 3: alertsSeeded }),
-  "finance/notifications": built({ 3: alertsSeeded }),
+  "operations/notifications": built({ 3: alertsSeeded }),
   "fleet/notifications": built({ 3: alertsSeeded }),
   "hr/notifications": built({ 3: alertsSeeded, 7: "Alert links to the worker documents page; the Renew / Block / Terminate choices are not offered from the alert" }),
   "housing/notifications": built({ 3: alertsSeeded }),
@@ -32,7 +32,7 @@ export const adminStatus: StatusMap = {
     3: "Records go to the admin-area attendance collection; the earnings engine and revenue screens are not wired to read it",
     5: "Open question in the spec: there is no capture route for sites without ITHC staff",
   }),
-  "supervisor/summary": built({ 4: "Summary exports CSV; the Finance reconciliation screen does not read it yet" }),
+  "supervisor/summary": built({ 4: "Summary exports CSV; the Operations reconciliation screen does not read it yet" }),
   "worker/shift": built({ 5: `Worker sign-in with username and password is ${DEMO}; the demo user is matched to a seeded worker by username or name, otherwise the first driver is shown` }),
   "worker/vehicle": built(),
   "worker/acknowledge": built({

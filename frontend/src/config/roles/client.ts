@@ -28,7 +28,7 @@ export const client: Role = {
     pick("client", "placements"),
     pick("client", "pipeline", {
       extra: [
-        r("Mark an opportunity as signed; it is handed to Finance to create the contract", "§5.4, decision", "p1"),
+        r("Mark an opportunity as signed; it is handed to the Operations Manager to create the contract", "§5.4, decision", "p1"),
         r("Request written approval from the Group CEO below 2.0×", "§7.14, decision", "p1"),
       ],
     }),

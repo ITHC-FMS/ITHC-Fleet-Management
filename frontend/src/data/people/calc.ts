@@ -108,7 +108,7 @@ export function buildAlerts(args: {
   for (const v of vehicles.filter((x) => x.status !== "off_fleet"))
     for (const t of DOC_TYPES.filter((x) => x.owner === "vehicle" && x.required)) missing("vehicle", v.id, `${v.plate} (${v.make} ${v.model})`, t.key, { href: "/fleet/documents", label: "Fleet documents" });
   for (const c of contracts.filter((x) => x.status === "active"))
-    missing("contract", c.id, c.contractNo, "client_contract_doc", { href: "/finance/documents", label: "Finance documents" });
+    missing("contract", c.id, c.contractNo, "client_contract_doc", { href: "/operations/documents", label: "Contract documents" });
   for (const p of properties) missing("property", p.id, p.name, "lease_agreement", { href: "/housing/leases", label: "Housing leases" });
   return out.sort((a, b) => (a.kind === "missing" ? 1 : 0) - (b.kind === "missing" ? 1 : 0) || (a.daysLeft ?? 9999) - (b.daysLeft ?? 9999));
 }

@@ -13,7 +13,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const id = (p: string, n: number) => `${p}-${String(n).padStart(4, "0")}`;
 
 /* ---------- approvals ---------- */
-const FIN = { by: "Layla Hamdan", role: "Finance / Commercial" };
+const FIN = { by: "Faisal Al-Dosari", role: "Operations Manager" };
 const CLI = { by: "Hamad Al-Rashidi", role: "Client & Deployment" };
 export const seedApprovals = (): ContractApproval[] => {
   const rows: Omit<ContractApproval, "id">[] = [
@@ -102,36 +102,36 @@ export const seedStores = (): Store[] => {
 export const seedAudit = (): AuditEntry[] => {
   type T = [string, string, string, string, string, AuditEntry["action"], string, string, string?, string?];
   const t: T[] = [
-    ["Layla Hamdan", "finance", "contract", "CT-AMER-01", "Americana order-based v2", "create", "New version v2 effective 2026-07-01", "Annual rate review agreed with client", "car 1.000 / bike 0.800", "car 1.100 / bike 0.850"],
+    ["Faisal Al-Dosari", "operations", "contract", "CT-AMER-01", "Americana order-based v2", "create", "New version v2 effective 2026-07-01", "Annual rate review agreed with client", "car 1.000 / bike 0.800", "car 1.100 / bike 0.850"],
     ["Khalid Al-Mutairi", "ceo", "approval", "apr-0005", "Americana: Salmiya 6 riders", "approve", "Opportunity approved below 2.0x", "Above gate on volume floor; approved for record.", "pending", "approved"],
     ["Faisal Al-Dosari", "operations", "assignment", "wrk-0003", "Rajesh Khan", "update", "Assignment moved from Dasman to Salmiya store", "Store closed for refit", "Dasman", "Salmiya"],
-    ["Reem Al-Failakawi", "payroll", "compensation", "wrk-0012", "Samuel Rai", "update", "Overtime component changed", "Approved by manager after audit of timesheets", "40.000 KD", "55.000 KD"],
-    ["Reem Al-Failakawi", "payroll", "payroll_run", "2026-09", "Payroll Sep 2026", "reopen", "Payroll period reopened for correction", "Cash shortfall deduction was entered against wrong driver"],
+    ["Faisal Al-Dosari", "operations", "compensation", "wrk-0012", "Samuel Rai", "update", "Overtime component changed", "Approved by manager after audit of timesheets", "40.000 KD", "55.000 KD"],
+    ["Faisal Al-Dosari", "operations", "payroll_run", "2026-09", "Payroll Sep 2026", "reopen", "Payroll period reopened for correction", "Cash shortfall deduction was entered against wrong driver"],
     ["Faisal Al-Dosari", "operations", "batch_override", "wrk-0025", "Talabat rider TLB-1025", "override", "Batch changed Batch 3 to Batch 2 for 2026-10-18", "Platform scoring outage; client confirmed correct batch by email", "Batch 3", "Batch 2"],
     ["Mariam Al-Hajri", "admin", "contract", "CT-BEAN-01", "Bean & Brew hourly v1", "update", "Volume floor corrected to 10 seats", "Typo at data entry; signed contract says 10", "12", "10"],
     ["Dalal Al-Ajmi", "hr", "worker", "wrk-0019", "Kamal Sharma", "update", "Status changed to sick leave", "Medical certificate received", "active", "sick_leave"],
     ["Jassim Behbehani", "fleet", "vehicle", "veh-0007", "Vehicle 47/21931", "update", "Status set to under repair", "Accident damage, workshop booked", "in_service", "under_repair"],
     ["Abdullah Al-Kandari", "housing", "lease", "loc-h2", "Jleeb Al-Shuyoukh", "update", "Monthly rent changed", "Landlord renewal at new rate", "2,200.000 KD", "2,400.000 KD"],
-    ["Layla Hamdan", "finance", "document", "doc-0004", "Talabat rate schedule", "create", "Rate schedule v2 uploaded, v1 retained as superseded", "Client issued revised schedule"],
+    ["Faisal Al-Dosari", "operations", "document", "doc-0004", "Talabat rate schedule", "create", "Rate schedule v2 uploaded, v1 retained as superseded", "Client issued revised schedule"],
     ["Faisal Al-Dosari", "operations", "store", "sto-0009", "Americana Costa: Fahaheel", "update", "Store deactivated", "Franchise closed", "active", "inactive"],
     ["Khalid Al-Mutairi", "ceo", "approval", "apr-0008", "Talabat: car fleet top-up", "decline", "Opportunity declined", "1.21x is too thin once batch 3 downside is included.", "pending", "declined"],
     ["Dalal Al-Ajmi", "hr", "worker", "wrk-0036", "Joseph Gurung", "create", "Worker onboarded", "New hire for Alshaya warehouse"],
-    ["Reem Al-Failakawi", "payroll", "advance", "adv-0007", "Advance for Suresh Nair", "create", "Advance 120.000 KD, 4 monthly deductions", "Family emergency, approved by HR"],
+    ["Faisal Al-Dosari", "operations", "advance", "adv-0007", "Advance for Suresh Nair", "create", "Advance 120.000 KD, 4 monthly deductions", "Family emergency, approved by HR"],
     ["Faisal Al-Dosari", "operations", "assignment", "wrk-0010", "Mohamed Okafor", "create", "Assigned to vehicle 12/55410 from 2026-10-20", "New rider starting"],
     ["Jassim Behbehani", "fleet", "vehicle", "veh-0014", "Vehicle 33/18420", "update", "Odometer corrected", "Handover desk typed 5 digits instead of 6", "8,420", "48,420"],
     ["Mariam Al-Hajri", "admin", "user", "usr-0006", "Fatima Al-Enezi", "update", "Role changed from Operations to Payroll", "Internal transfer"],
-    ["Layla Hamdan", "finance", "cost", "cst-0220", "Fine borne by company", "create", "Traffic fine 15.000 KD attributed to vehicle", "Driver not liable, signal failure"],
+    ["Faisal Al-Dosari", "operations", "cost", "cst-0220", "Fine borne by company", "create", "Traffic fine 15.000 KD attributed to vehicle", "Driver not liable, signal failure"],
     ["Faisal Al-Dosari", "operations", "batch_override", "wrk-0027", "Talabat rider TLB-1027", "override", "Batch changed Batch 2 to Batch 1 for 2026-11-02", "Rider completed bonus quota; platform report delayed", "Batch 2", "Batch 1"],
-    ["Reem Al-Failakawi", "payroll", "compensation", "wrk-0021", "Anil Rai", "update", "Base salary raised", "Promotion to team lead", "200.000 KD", "230.000 KD"],
+    ["Faisal Al-Dosari", "operations", "compensation", "wrk-0021", "Anil Rai", "update", "Base salary raised", "Promotion to team lead", "200.000 KD", "230.000 KD"],
     ["Dalal Al-Ajmi", "hr", "worker", "wrk-0031", "Naveen Singh", "update", "Status changed to terminated", "Resignation accepted, last day 2026-11-05", "active", "terminated"],
     ["Mariam Al-Hajri", "admin", "contract", "CT-ALSH-01", "Alshaya fixed labour v1", "update", "Seats contracted corrected", "Client confirmed 40 seats in addendum", "35", "40"],
-    ["Layla Hamdan", "finance", "reconciliation", "rec-0012", "Americana Sep 2026", "update", "Marked reconciled", "Invoice matches computed revenue"],
+    ["Faisal Al-Dosari", "operations", "reconciliation", "rec-0012", "Americana Sep 2026", "update", "Marked reconciled", "Invoice matches computed revenue"],
     ["Khalid Al-Mutairi", "ceo", "settings", "thresholds", "Approval thresholds", "update", "Escalation threshold changed", "Board decision, tighten weekly escalation", "1.50x", "1.60x", ],
     ["Abdullah Al-Kandari", "housing", "stay", "stay-0031", "Bikash Thapa, Khaitan A", "update", "Stay ended 2026-10-31", "Worker relocated to Mahboula"],
     ["Jassim Behbehani", "fleet", "lessor", "lsr-0002", "Swift Link", "update", "Lessor contract renewed to 2027-10-31", "Annual renewal"],
     ["Faisal Al-Dosari", "operations", "assignment", "wrk-0005", "Ahmed Kumar", "delete", "Assignment ended early on 2026-11-01", "Client request, rider performance"],
-    ["Reem Al-Failakawi", "payroll", "payroll_run", "2026-10", "Payroll Oct 2026", "reopen", "Payroll reopened after approval", "Missed overtime for Talabat batch riders"],
-    ["Layla Hamdan", "finance", "contract", "CT-TLBT-01", "Talabat batched v1", "update", "Achievement fee batch 2 corrected", "Rate schedule says 150 fils, not 160", "160 fils", "150 fils"],
+    ["Faisal Al-Dosari", "operations", "payroll_run", "2026-10", "Payroll Oct 2026", "reopen", "Payroll reopened after approval", "Missed overtime for Talabat batch riders"],
+    ["Faisal Al-Dosari", "operations", "contract", "CT-TLBT-01", "Talabat batched v1", "update", "Achievement fee batch 2 corrected", "Rate schedule says 150 fils, not 160", "160 fils", "150 fils"],
     ["Mariam Al-Hajri", "admin", "worker", "wrk-0008", "Hassan Gurung", "update", "Civil ID added", "Document received from HR", "(empty)", "29xxxxxxxx"],
     ["Dalal Al-Ajmi", "hr", "document", "wdoc-0012", "Residency permit, Prakash Eze", "update", "Expiry date updated after renewal", "Renewal completed", "2026-11-12", "2028-11-11"],
   ];
@@ -224,7 +224,7 @@ export const seedRecon = (): InvoiceRecon[] => {
       const r = rnd();
       const delta = r > 0.75 ? -between(40, 600) * 1000 : r > 0.65 ? between(30, 300) * 1000 : 0;
       const old = m < "2026-10";
-      out.push({ id: id("rec", ++n), clientId: c.id, period: m, invoiced: computed + delta, status: delta === 0 ? (old || rnd() > 0.4 ? "reconciled" : "open") : old && rnd() > 0.5 ? "disputed" : "open", reconciledBy: delta === 0 && old ? "Layla Hamdan" : undefined, note: delta < 0 ? "Client invoice lower than computed; credit note suspected" : delta > 0 ? "Invoice higher than computed; check batch overrides" : undefined, version: 1 });
+      out.push({ id: id("rec", ++n), clientId: c.id, period: m, invoiced: computed + delta, status: delta === 0 ? (old || rnd() > 0.4 ? "reconciled" : "open") : old && rnd() > 0.5 ? "disputed" : "open", reconciledBy: delta === 0 && old ? "Faisal Al-Dosari" : undefined, note: delta < 0 ? "Client invoice lower than computed; credit note suspected" : delta > 0 ? "Invoice higher than computed; check batch overrides" : undefined, version: 1 });
     }
   }
   return out;
@@ -233,20 +233,20 @@ export const seedRecon = (): InvoiceRecon[] => {
 /* ---------- contract documents ---------- */
 export const seedDocs = (): ContractDoc[] => {
   const rows: Omit<ContractDoc, "id">[] = [
-    { contractNo: "CT-AMER-01", docType: "Signed contract", fileName: "americana-contract-2026.pdf", issued: "2026-01-01", expires: "2026-12-31", authority: "Americana Restaurants Kuwait", uploadedBy: "Layla Hamdan", uploadedAt: "2026-01-04", docVersion: 1, status: "current" },
-    { contractNo: "CT-AMER-01", docType: "Rate schedule", fileName: "americana-rates-v1.pdf", issued: "2026-01-01", expires: "2026-06-30", authority: "Americana Restaurants Kuwait", uploadedBy: "Layla Hamdan", uploadedAt: "2026-01-04", docVersion: 1, status: "superseded" },
-    { contractNo: "CT-AMER-01", docType: "Rate schedule", fileName: "americana-rates-v2.pdf", issued: "2026-07-01", expires: null, authority: "Americana Restaurants Kuwait", uploadedBy: "Layla Hamdan", uploadedAt: "2026-06-27", docVersion: 2, status: "current" },
+    { contractNo: "CT-AMER-01", docType: "Signed contract", fileName: "americana-contract-2026.pdf", issued: "2026-01-01", expires: "2026-12-31", authority: "Americana Restaurants Kuwait", uploadedBy: "Faisal Al-Dosari", uploadedAt: "2026-01-04", docVersion: 1, status: "current" },
+    { contractNo: "CT-AMER-01", docType: "Rate schedule", fileName: "americana-rates-v1.pdf", issued: "2026-01-01", expires: "2026-06-30", authority: "Americana Restaurants Kuwait", uploadedBy: "Faisal Al-Dosari", uploadedAt: "2026-01-04", docVersion: 1, status: "superseded" },
+    { contractNo: "CT-AMER-01", docType: "Rate schedule", fileName: "americana-rates-v2.pdf", issued: "2026-07-01", expires: null, authority: "Americana Restaurants Kuwait", uploadedBy: "Faisal Al-Dosari", uploadedAt: "2026-06-27", docVersion: 2, status: "current" },
     { contractNo: "CT-AMER-01", docType: "Insurance certificate", fileName: "americana-insurance.pdf", issued: "2025-12-01", expires: addDays(TODAY, -9), authority: "Gulf Insurance Group", uploadedBy: "Mariam Al-Hajri", uploadedAt: "2025-12-03", docVersion: 1, status: "current" },
-    { contractNo: "CT-TLBT-01", docType: "Signed contract", fileName: "talabat-master-agreement.pdf", issued: "2026-03-01", expires: "2027-02-28", authority: "Talabat Kuwait", uploadedBy: "Layla Hamdan", uploadedAt: "2026-03-02", docVersion: 1, status: "current" },
-    { contractNo: "CT-TLBT-01", docType: "Rate schedule", fileName: "talabat-batch-rates-v1.pdf", issued: "2026-03-01", expires: "2026-08-31", authority: "Talabat Kuwait", uploadedBy: "Layla Hamdan", uploadedAt: "2026-03-02", docVersion: 1, status: "superseded" },
-    { contractNo: "CT-TLBT-01", docType: "Rate schedule", fileName: "talabat-batch-rates-v2.pdf", issued: "2026-09-01", expires: "2027-02-28", authority: "Talabat Kuwait", uploadedBy: "Layla Hamdan", uploadedAt: "2026-09-02", docVersion: 2, status: "current" },
-    { contractNo: "CT-ALSH-01", docType: "Signed contract", fileName: "alshaya-labour-supply.pdf", issued: "2026-04-01", expires: "2027-03-31", authority: "Alshaya Logistics", uploadedBy: "Layla Hamdan", uploadedAt: "2026-04-03", docVersion: 1, status: "current" },
+    { contractNo: "CT-TLBT-01", docType: "Signed contract", fileName: "talabat-master-agreement.pdf", issued: "2026-03-01", expires: "2027-02-28", authority: "Talabat Kuwait", uploadedBy: "Faisal Al-Dosari", uploadedAt: "2026-03-02", docVersion: 1, status: "current" },
+    { contractNo: "CT-TLBT-01", docType: "Rate schedule", fileName: "talabat-batch-rates-v1.pdf", issued: "2026-03-01", expires: "2026-08-31", authority: "Talabat Kuwait", uploadedBy: "Faisal Al-Dosari", uploadedAt: "2026-03-02", docVersion: 1, status: "superseded" },
+    { contractNo: "CT-TLBT-01", docType: "Rate schedule", fileName: "talabat-batch-rates-v2.pdf", issued: "2026-09-01", expires: "2027-02-28", authority: "Talabat Kuwait", uploadedBy: "Faisal Al-Dosari", uploadedAt: "2026-09-02", docVersion: 2, status: "current" },
+    { contractNo: "CT-ALSH-01", docType: "Signed contract", fileName: "alshaya-labour-supply.pdf", issued: "2026-04-01", expires: "2027-03-31", authority: "Alshaya Logistics", uploadedBy: "Faisal Al-Dosari", uploadedAt: "2026-04-03", docVersion: 1, status: "current" },
     { contractNo: "CT-ALSH-01", docType: "Amendment", fileName: "alshaya-addendum-seats.pdf", issued: "2026-09-15", expires: null, authority: "Alshaya Logistics", uploadedBy: "Mariam Al-Hajri", uploadedAt: "2026-09-16", docVersion: 1, status: "current" },
     { contractNo: "CT-ALSH-01", docType: "Insurance certificate", fileName: "alshaya-site-liability.pdf", issued: "2026-04-01", expires: addDays(TODAY, 21), authority: "Warba Insurance", uploadedBy: "Mariam Al-Hajri", uploadedAt: "2026-04-02", docVersion: 1, status: "current" },
-    { contractNo: "CT-BEAN-01", docType: "Signed contract", fileName: "bean-brew-hourly.pdf", issued: "2026-06-01", expires: "2027-05-31", authority: "Bean & Brew Trading", uploadedBy: "Layla Hamdan", uploadedAt: "2026-06-03", docVersion: 1, status: "current" },
-    { contractNo: "CT-BEAN-01", docType: "Rate schedule", fileName: "bean-brew-rate-card.png", issued: "2026-06-01", expires: null, authority: "Bean & Brew Trading", uploadedBy: "Layla Hamdan", uploadedAt: "2026-06-03", docVersion: 1, status: "current" },
-    { contractNo: "CT-KEET-01", docType: "Draft agreement", fileName: "keeta-bulk-draft.pdf", issued: "2026-10-20", expires: null, authority: "Keeta Delivery Kuwait", uploadedBy: "Layla Hamdan", uploadedAt: "2026-10-21", docVersion: 1, status: "current" },
-    { contractNo: "CT-KEET-01", docType: "Rate schedule", fileName: "keeta-rates-proposal.pdf", issued: "2026-10-20", expires: addDays(TODAY, 25), authority: "Keeta Delivery Kuwait", uploadedBy: "Layla Hamdan", uploadedAt: "2026-10-21", docVersion: 1, status: "current" },
+    { contractNo: "CT-BEAN-01", docType: "Signed contract", fileName: "bean-brew-hourly.pdf", issued: "2026-06-01", expires: "2027-05-31", authority: "Bean & Brew Trading", uploadedBy: "Faisal Al-Dosari", uploadedAt: "2026-06-03", docVersion: 1, status: "current" },
+    { contractNo: "CT-BEAN-01", docType: "Rate schedule", fileName: "bean-brew-rate-card.png", issued: "2026-06-01", expires: null, authority: "Bean & Brew Trading", uploadedBy: "Faisal Al-Dosari", uploadedAt: "2026-06-03", docVersion: 1, status: "current" },
+    { contractNo: "CT-KEET-01", docType: "Draft agreement", fileName: "keeta-bulk-draft.pdf", issued: "2026-10-20", expires: null, authority: "Keeta Delivery Kuwait", uploadedBy: "Faisal Al-Dosari", uploadedAt: "2026-10-21", docVersion: 1, status: "current" },
+    { contractNo: "CT-KEET-01", docType: "Rate schedule", fileName: "keeta-rates-proposal.pdf", issued: "2026-10-20", expires: addDays(TODAY, 25), authority: "Keeta Delivery Kuwait", uploadedBy: "Faisal Al-Dosari", uploadedAt: "2026-10-21", docVersion: 1, status: "current" },
   ];
   return rows.map((r, i) => ({ ...r, id: id("doc", i + 1) }));
 };
@@ -256,7 +256,7 @@ export const seedContacts = (): ContactEntry[] => {
   s = 555;
   const outcomes = ["Confirmed volumes for next month", "Raised late-payment query", "Client asked for rate review", "Site walk-through, no issues", "Discussed seat shortfall", "Renewal intent positive", "Complaint about rider punctuality, resolved", "Agreed batch dispute process"];
   const types: ContactEntry["type"][] = ["call", "visit", "email", "meeting"];
-  const people = ["Hamad Al-Rashidi", "Hamad Al-Rashidi", "Layla Hamdan", "Faisal Al-Dosari"];
+  const people = ["Hamad Al-Rashidi", "Hamad Al-Rashidi", "Faisal Al-Dosari", "Faisal Al-Dosari"];
   const per: [string, string, number[]][] = [
     ["cli-americana", "CT-AMER-01", [2, 9, 18, 33, 47, 61]],
     ["cli-talabat", "CT-TLBT-01", [4, 11, 19, 27, 40]],
