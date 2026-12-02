@@ -3,13 +3,11 @@ import { admin } from "./roles/admin";
 import { ceo } from "./roles/ceo";
 import { client } from "./roles/client";
 import { supervisor, worker } from "./roles/field";
-import { finance } from "./roles/finance";
 import { fleet } from "./roles/fleet";
 import { handover } from "./roles/handover";
 import { housing } from "./roles/housing";
 import { hr } from "./roles/hr";
 import { operations } from "./roles/operations";
-import { payroll } from "./roles/payroll";
 import { platform } from "./roles/platform";
 
 export * from "./types";
@@ -18,8 +16,6 @@ export const roles: Role[] = [
   ceo,
   admin,
   operations,
-  finance,
-  payroll,
   fleet,
   hr,
   client,

@@ -56,7 +56,7 @@ export default function Renewals({ readOnly, editedBy }: ScreenProps) {
 
   const cols: Column<Ev>[] = [
     { key: "month", header: "Month", value: (e) => e.date.slice(0, 7), cell: (e) => monthLabel(e.date.slice(0, 7)) },
-    { key: "contract", header: "Contract", value: (e) => `${e.contract.contractNo} v${e.contract.version}`, cell: (e) => <Link className="underline" href="/finance/contracts">{e.contract.contractNo} v{e.contract.version}</Link> },
+    { key: "contract", header: "Contract", value: (e) => `${e.contract.contractNo} v${e.contract.version}`, cell: (e) => <Link className="underline" href="/operations/contracts">{e.contract.contractNo} v{e.contract.version}</Link> },
     { key: "client", header: "Client", value: (e) => cname(e.contract.clientId) },
     { key: "kind", header: "Type" },
     { key: "date", header: "Renewal date", cell: (e) => fmtDate(e.date) },
@@ -102,11 +102,11 @@ export default function Renewals({ readOnly, editedBy }: ScreenProps) {
           );
         })}
       </div>
-      {events.some((e) => notifyDue(e) && !e.rec?.financeNotifiedOn) && <Notice tone="warn">Contracts ending within 90 days need the Finance / Commercial Manager notified. Use “Notify Finance” on the row.</Notice>}
+      {events.some((e) => notifyDue(e) && !e.rec?.financeNotifiedOn) && <Notice tone="warn">Contracts ending within 90 days need the Operations Manager notified. Use “Notify Operations” on the row.</Notice>}
       <DataTable rows={events} columns={[...cols, ...(!readOnly ? [{ key: "act", header: "", sortable: false, cell: (e: Ev) => (
         <span className="flex gap-1">
           <Button size="xs" variant="outline" onClick={() => setEdit({ ev: e, status: e.rec?.status ?? "upcoming", note: e.rec?.note ?? "" })}>Update</Button>
-          <Button size="xs" variant="outline" onClick={() => notify(e)}>Notify Finance</Button>
+          <Button size="xs" variant="outline" onClick={() => notify(e)}>Notify Operations</Button>
         </span>) } as Column<Ev>] : [])]} exportName="renewals" empty="No renewals in the next 12 months." />
 
       <FormSheet open={!!edit} onOpenChange={(o) => !o && setEdit(null)} title={edit ? `${edit.ev.contract.contractNo} renewal` : ""} description={edit ? `${cname(edit.ev.contract.clientId)}, ${edit.ev.kind} on ${fmtDate(edit.ev.date)}` : undefined} onSubmit={saveRec}>

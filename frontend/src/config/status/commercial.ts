@@ -16,7 +16,7 @@ export const commercialStatus: StatusMap = {
   }),
   "ceo/approvals": built({
     2: "Items below the escalation threshold are flagged and aged on screen; no scheduled weekly escalation message is sent.",
-    5: "Finance can request approval from Signed Opportunities; the Client & Deployment request action belongs to the client pipeline page, not built here.",
+    5: "The Operations Manager can request approval from Signed Opportunities; the Client & Deployment request action belongs to the client pipeline page, not built here.",
   }),
   "ceo/margin": built(),
   "ceo/group-pnl": built(),
@@ -25,24 +25,24 @@ export const commercialStatus: StatusMap = {
   "ceo/contact-log": built(),
   "ceo/audit-log": built(AUDIT_NOTES),
   "ceo/all-modules": built(),
-  "finance/home": built(),
-  "finance/contracts": built({
+  "operations/commercial-overview": built(),
+  "operations/contracts": built({
     ...CONTRACT_NOTES,
     13: "Expiry banner on the page only; no in-app notification record or email is created (notifications are a separate page).",
   }),
-  "finance/signed": built(),
-  "finance/revenue": built({
+  "operations/signed": built(),
+  "operations/revenue": built({
     2: "Prorated head-months are seeded values; they are not computed from supervisor attendance records.",
     3: "Hours are seeded values; they are not computed from supervisor attendance records.",
   }),
-  "finance/cash": built({
+  "operations/cash": built({
     2: "Shortfall is queued as a deduction on the cash row (visible here); the Payroll Run screen does not read this queue yet.",
   }),
-  "finance/reconciliation": built({
+  "operations/reconciliation": built({
     3: "Attendance summary is per client and month from the seeded revenue transactions, not per site from supervisor attendance.",
   }),
-  "finance/costs": built(),
-  "finance/documents": built({
+  "operations/costs": built(),
+  "operations/documents": built({
     3: "Expiry dates are shown with expiring/expired badges here, but nothing is pushed to the Compliance Watchlist screen.",
   }),
   "admin/contracts": built(CONTRACT_NOTES),

@@ -22,7 +22,7 @@ export const docType = (key: string) => DOC_TYPES.find((t) => t.key === key);
 export const docTypesFor = (kind: OwnerKind) => DOC_TYPES.filter((t) => t.owner === kind);
 export const OWNER_LABEL: Record<OwnerKind, string> = { worker: "Worker", vehicle: "Vehicle", contract: "Contract", property: "Property" };
 export const OWNER_DEPT: Record<OwnerKind | "stay" | "lease", string> = {
-  worker: "HR", vehicle: "Fleet", contract: "Finance", property: "Housing", stay: "Housing", lease: "Housing",
+  worker: "HR", vehicle: "Fleet", contract: "Operations", property: "Housing", stay: "Housing", lease: "Housing",
 };
 
 export const DEFAULT_TIERS: Record<string, number> = {

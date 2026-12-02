@@ -21,14 +21,14 @@ export const opsStatus: StatusMap = {
   "operations/reports": built({ 5: ATTENDANCE }),
   "operations/performance": built(),
   "operations/workers": WORKERS_RO,
-  "payroll/home": built(),
-  "payroll/payroll": built({
+  "operations/payroll-overview": built(),
+  "operations/payroll": built({
     12: "No reference figures were supplied; the engine is exact in integer fils and the self-check covers five hand-derived scenarios only",
     17: "PDF payslips open as a printable page (browser Save as PDF) and Excel is an HTML table saved as .xls; the letterhead is a text header, no logo or real template",
   }),
-  "payroll/advances": built({ 4: `Deduction import uses the shared wizard. ${XLSX}` }),
-  "payroll/pay-parameters": built(),
-  "payroll/payroll-config": built({
+  "operations/advances": built({ 4: `Deduction import uses the shared wizard. ${XLSX}` }),
+  "operations/pay-parameters": built(),
+  "operations/payroll-config": built({
     3: "Deduction types flow through advances, deductions and payroll with no code change; bonus types are stored but the engine only consumes its built-in bonus components",
   }),
   "hr/workers": built({

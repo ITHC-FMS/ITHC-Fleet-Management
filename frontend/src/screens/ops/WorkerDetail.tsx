@@ -95,7 +95,7 @@ export function WorkerDetail({ workerId, editable, onClose }: { workerId: string
       <Row k="Monthly order target" v={prm?.monthlyOrderTarget || "None (no order-based pay)"} /><Row k="Incentive above / below target" v={prm ? `${prm.incentiveRateAbove} / ${prm.incentiveRateBelow} fils per order` : null} />
       {prm?.marketplace && <Row k="Marketplace targets (pickups / dropoffs)" v={`${prm.marketplace.pickupTarget} / ${prm.marketplace.dropoffTarget}`} />}
       <Row k="Effective from" v={prm ? fmtDate(prm.effectiveFrom) : null} />
-      <p className="text-xs text-muted-foreground">HR enters the initial values at onboarding. Later changes are made by the Payroll Manager on Pay Parameters, with a reason.</p>
+      <p className="text-xs text-muted-foreground">HR enters the initial values at onboarding. Later changes are made by the Operations Manager on Pay Parameters, with a reason.</p>
     </div>
   );
 

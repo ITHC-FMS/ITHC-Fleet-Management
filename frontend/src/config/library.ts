@@ -7,7 +7,7 @@ import { operations } from "./pages/operations";
 import { principal } from "./pages/principal";
 import { r, type ModulePage, type Requirement } from "./types";
 
-/** Source of the 12-role structure. */
+/** Source of the 10-role structure (Operations Manager covers the former Payroll and Finance / Commercial roles). */
 export const ROLES_DOC = "Roles doc, p.8";
 
 const pool = [principal, operations, handover, fleet, housing, client, supervisor, worker];

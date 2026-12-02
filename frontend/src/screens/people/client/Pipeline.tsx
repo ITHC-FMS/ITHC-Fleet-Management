@@ -164,7 +164,7 @@ export default function Pipeline({ readOnly, editedBy }: ScreenProps) {
     await seatRequirements.save({ id: seatRequirements.nextId("seat"), contractId: id, from: current.startDate, to, heads: current.heads, volumeFloor: contract.volumeFloor!, note: `From opportunity ${current.id}` });
     await opportunities.save({ ...current, stage: "signed", convertedContractId: id, version: current.version + 1 });
     setDraft(null);
-    setMsg(`${nameOf(current)} signed. Draft contract ${contract.contractNo} created and handed to Finance to activate; seat requirement added.`);
+    setMsg(`${nameOf(current)} signed. Draft contract ${contract.contractNo} created and handed to the Operations Manager to activate; seat requirement added.`);
   };
 
   const sheetOpp = current;
@@ -302,8 +302,8 @@ export default function Pipeline({ readOnly, editedBy }: ScreenProps) {
                   </div>
                 )}
                 <div className="border-t pt-3">
-                  <Button type="button" onClick={sign}>Mark as signed and hand to Finance</Button>
-                  <p className="mt-1 text-xs text-muted-foreground">Creates the client contract (draft) and its seat requirement. Finance activates the contract.</p>
+                  <Button type="button" onClick={sign}>Mark as signed and hand to Operations</Button>
+                  <p className="mt-1 text-xs text-muted-foreground">Creates the client contract (draft) and its seat requirement. The Operations Manager activates the contract.</p>
                 </div>
               </div>
             )}

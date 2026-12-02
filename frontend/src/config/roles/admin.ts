@@ -34,7 +34,7 @@ export const admin: Role = {
       requirements: [
         r("Add, edit and deactivate clients (Americana, Talabat, Keeta and others)", "§5.4, Roles doc"),
         r("Client carries the legal entity name used for invoicing", "§5.4"),
-        r("Contracts, rates and revenue for a client are managed by the Finance / Commercial Manager", "decision"),
+        r("Contracts, rates and revenue for a client are managed by the Operations Manager", "decision"),
         r("Stores and zones are linked to a client where the client model needs them", "§5.5"),
         r("Audit log on every client change", "§5.5"),
         r("Optimistic locking", "§8.2"),
@@ -49,7 +49,7 @@ export const admin: Role = {
       ref: "§7.12, decision",
       phase: "phase1",
       requirements: [
-        r("Admin creates managers only: Operations, Finance, Payroll, Fleet, HR, Client and Housing", "decision"),
+        r("Admin creates managers only: Operations, Fleet, HR, Client and Housing", "decision"),
         r("The Group CEO and the Company Admin are created by the dev team on day one, not from this page", "decision"),
         r("Workers are managed by HR, handover desk users by the Fleet Manager and site supervisors by the Housing Manager", "decision"),
         ...accountRequirements("managers"),
@@ -82,7 +82,7 @@ export const admin: Role = {
         r("Audit log on every permission change", "§5.5"),
       ],
       future: [],
-      shell: { columns: ["Module", "CEO", "Admin", "Ops", "Finance", "Payroll", "Fleet", "HR", "Client", "Housing", "Supervisor", "Handover", "Worker"], actions: ["Edit permissions"] },
+      shell: { columns: ["Module", "CEO", "Admin", "Ops", "Fleet", "HR", "Client", "Housing", "Supervisor", "Handover", "Worker"], actions: ["Edit permissions"] },
     },
     {
       slug: "company",

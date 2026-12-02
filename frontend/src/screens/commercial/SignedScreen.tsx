@@ -65,7 +65,7 @@ function GateSheet({ opp, role, onClose }: { opp: SignedOpportunity; role: strin
     if (!needs) return onClose();
     if (!why.trim()) return setErr("Explain why the contract should be accepted below the gate.");
     const id = approvals.nextId("apr");
-    await approvals.save({ id, opportunity: opp.name, clientId: opp.clientId, pricingModel: opp.pricingModel, heads: opp.heads, revenuePerHead: opp.revenuePerHead, breakEvenPerHead: beF, requestedBy: actor.name, requestedRole: role === "finance" ? "Finance / Commercial" : "Client & Deployment", requestedAt: TODAY, status: "pending", reason: undefined });
+    await approvals.save({ id, opportunity: opp.name, clientId: opp.clientId, pricingModel: opp.pricingModel, heads: opp.heads, revenuePerHead: opp.revenuePerHead, breakEvenPerHead: beF, requestedBy: actor.name, requestedRole: role === "operations" ? "Operations Manager" : "Client & Deployment", requestedAt: TODAY, status: "pending", reason: undefined });
     await signedOpps.save({ ...opp, approvalId: id });
     await writeAudit({ user: actor.name, role, entityType: "approval", entityId: id, entityLabel: opp.name, action: "create", summary: `CEO approval requested at ${fmtMultiple(mult)}`, reason: why.trim() });
     onClose();

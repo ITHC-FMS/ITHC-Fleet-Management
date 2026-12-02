@@ -57,7 +57,7 @@ export default function ContractsScreen({ role, readOnly, editedBy }: ScreenProp
     { key: "seats", header: "Seats / floor", value: (r) => r.latest.seatsContracted ?? 0, cell: (r) => (r.latest.seatsContracted || r.latest.volumeFloor ? `${r.latest.seatsContracted ?? "-"} / ${r.latest.volumeFloor ?? "-"}` : "-") },
     { key: "status", header: "Status", value: eff, cell: (r) => <StatusBadge tone={toneFor(eff(r) === "scheduled" ? "draft" : eff(r))}>{eff(r)}</StatusBadge> },
   ];
-  if (role === "finance")
+  if (role === "operations")
     columns.push({
       key: "ceo", header: "CEO approval",
       value: (r) => approvalFor(r.id)?.status ?? "not required",
@@ -72,9 +72,9 @@ export default function ContractsScreen({ role, readOnly, editedBy }: ScreenProp
       <PageHeader title={role === "admin" ? "Client Contracts" : "Clients & Contracts"} description="Date-versioned configuration. A rate change creates a new version; earlier versions are never edited."
         actions={!readOnly && <Button onClick={() => setAdding(true)}><Plus /> New contract</Button>} />
       {readOnly && <ReadOnlyBanner editedBy={editedBy} />}
-      {role === "finance" && ending.length > 0 && (
+      {role === "operations" && ending.length > 0 && (
         <Notice tone="warn"><AlertTriangle className="me-1 inline size-4" />
-          Notification sent in app and by email to Finance / Commercial Manager: {ending.map((r) => `${r.id} ends ${fmtDate(r.latest.validTo)} (${daysBetween(TODAY, r.latest.validTo!)} days)`).join("; ")}.
+          Notification sent in app and by email to Operations Manager: {ending.map((r) => `${r.id} ends ${fmtDate(r.latest.validTo)} (${daysBetween(TODAY, r.latest.validTo!)} days)`).join("; ")}.
         </Notice>
       )}
       <DataTable rows={filtered} columns={columns} exportName="client-contracts" onRowClick={(r) => setDetail(r.id)} searchPlaceholder="Search contracts…"

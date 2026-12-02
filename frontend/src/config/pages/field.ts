@@ -35,7 +35,7 @@ export const supervisor: Role = {
         r("Drives revenue on hourly contracts", "§7.1b"),
         r("Fixed monthly labour charge prorated by attendance", "§7.5"),
         r("A supervisor sees only their own site", "§4"),
-        r("Feeds the client invoice reconciliation on the Finance side", "§7.1b, §7.8"),
+        r("Feeds the client invoice reconciliation on the Operations side", "§7.1b, §7.8"),
       ],
       future: ["Attendance dashboards (P2)"],
       shell: { columns: ["Site", "Client", "Month", "Days present", "Hours", "Absences"] },

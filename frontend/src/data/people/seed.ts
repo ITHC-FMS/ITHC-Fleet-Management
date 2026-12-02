@@ -234,9 +234,9 @@ export function seedDocuments(): DocRecord[] {
   });
   for (const c of seedContracts().filter((x) => x.status === "active")) {
     if (c.id === "con-0005") continue; // signed copy missing
-    mk({ ownerKind: "contract", ownerId: c.id, typeKey: "client_contract_doc", issueDate: c.validFrom, expiryDate: null, authority: "Client / ITHC", uploadedBy: "Layla Hamdan", fileName: `${c.contractNo}-v${c.version}-signed.pdf`, mime: "application/pdf" });
+    mk({ ownerKind: "contract", ownerId: c.id, typeKey: "client_contract_doc", issueDate: c.validFrom, expiryDate: null, authority: "Client / ITHC", uploadedBy: "Faisal Al-Dosari", fileName: `${c.contractNo}-v${c.version}-signed.pdf`, mime: "application/pdf" });
   }
-  mk({ ownerKind: "contract", ownerId: "con-0001", typeKey: "contract_amendment", issueDate: "2026-07-01", expiryDate: null, authority: "Client / ITHC", uploadedBy: "Layla Hamdan", notes: "Rate revision v2", fileName: "CT-AMER-01-amendment-2.pdf", mime: "application/pdf" });
+  mk({ ownerKind: "contract", ownerId: "con-0001", typeKey: "contract_amendment", issueDate: "2026-07-01", expiryDate: null, authority: "Client / ITHC", uploadedBy: "Faisal Al-Dosari", notes: "Rate revision v2", fileName: "CT-AMER-01-amendment-2.pdf", mime: "application/pdf" });
   // lease documents (ids referenced by leases)
   for (const l of seedLeases()) {
     const docId = l.documentId!;

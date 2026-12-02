@@ -28,7 +28,7 @@ export const adminScreens: ScreenMap = {
   "admin/assignment-audit": AssignmentAuditScreen,
   "admin/go-live-import": GoLiveImportScreen,
   "admin/notifications": NotificationsScreen,
-  "finance/notifications": NotificationsScreen,
+  "operations/notifications": NotificationsScreen,
   "fleet/notifications": NotificationsScreen,
   "hr/notifications": NotificationsScreen,
   "housing/notifications": NotificationsScreen,

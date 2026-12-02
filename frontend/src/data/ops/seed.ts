@@ -263,11 +263,11 @@ export const payrollSeed = once(() => {
 export const seedPlans = () => payrollSeed().plans;
 export const seedEntries = () => payrollSeed().entries;
 export const seedPeriods = (): PayrollPeriod[] => [
-  { id: "pp-2026-09", companyId: "cmp-ithc", month: "2026-09", state: "closed", generatedAt: "2026-10-02", approvedBy: "Reem Al-Failakawi", approvedAt: "2026-10-07", version: 3, events: [
-    { at: "2026-10-02", by: "Reem Al-Failakawi", action: "Generated" }, { at: "2026-10-03", by: "Reem Al-Failakawi", action: "Approved and locked" },
-    { at: "2026-10-06", by: "Reem Al-Failakawi", action: "Reopened", reason: "Traffic fine for a driver posted late; correct deductions before accounting export" },
-    { at: "2026-10-07", by: "Reem Al-Failakawi", action: "Approved and locked" } ] },
-  { id: "pp-2026-10", companyId: "cmp-ithc", month: "2026-10", state: "open", generatedAt: "2026-11-02", version: 1, events: [{ at: "2026-11-02", by: "Reem Al-Failakawi", action: "Generated" }] },
+  { id: "pp-2026-09", companyId: "cmp-ithc", month: "2026-09", state: "closed", generatedAt: "2026-10-02", approvedBy: "Faisal Al-Dosari", approvedAt: "2026-10-07", version: 3, events: [
+    { at: "2026-10-02", by: "Faisal Al-Dosari", action: "Generated" }, { at: "2026-10-03", by: "Faisal Al-Dosari", action: "Approved and locked" },
+    { at: "2026-10-06", by: "Faisal Al-Dosari", action: "Reopened", reason: "Traffic fine for a driver posted late; correct deductions before accounting export" },
+    { at: "2026-10-07", by: "Faisal Al-Dosari", action: "Approved and locked" } ] },
+  { id: "pp-2026-10", companyId: "cmp-ithc", month: "2026-10", state: "open", generatedAt: "2026-11-02", version: 1, events: [{ at: "2026-11-02", by: "Faisal Al-Dosari", action: "Generated" }] },
   { id: "pp-2026-11", companyId: "cmp-ithc", month: "2026-11", state: "not_generated", version: 1, events: [] },
 ];
 
@@ -331,7 +331,7 @@ export const seedOffboarding = (): Offboarding[] => [
   { id: "wrk-0019", lastDay: "2026-09-30", startedOn: "2026-10-01", reason: "Resigned", vehicleReturned: true, vehicleReturnRef: "HO-1002-014", docs: { civilId: true, licence: true, uniform: true, keys: true, simCard: true, deviceBag: true }, settlementApproved: true, completed: true, version: 3 },
 ];
 export const seedAudit = (): AuditEntry[] => [
-  { id: "aud-0001", at: "2026-10-06", actor: "Reem Al-Failakawi", entity: "payroll_period", entityId: "pp-2026-09", action: "reopen", reason: "Traffic fine for a driver posted late; correct deductions before accounting export", detail: "Period 2026-09 reopened" },
+  { id: "aud-0001", at: "2026-10-06", actor: "Faisal Al-Dosari", entity: "payroll_period", entityId: "pp-2026-09", action: "reopen", reason: "Traffic fine for a driver posted late; correct deductions before accounting export", detail: "Period 2026-09 reopened" },
   { id: "aud-0002", at: "2026-10-20", actor: "Faisal Al-Dosari", entity: "batch", entityId: "wrk-0028", action: "batch_override", reason: "Platform confirmed promotion in weekly scorecard email", detail: "Batch 3 to Batch 1" },
   { id: "aud-0003", at: "2026-11-01", actor: "Faisal Al-Dosari", entity: "assignment", entityId: "asg-0020", action: "end", reason: "Worker blocked by HR after missing documents", detail: "Assignment ended 2026-10-31" },
 ];

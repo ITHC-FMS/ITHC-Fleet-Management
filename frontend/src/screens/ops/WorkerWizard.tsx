@@ -121,7 +121,7 @@ export function WorkerWizard({ onClose }: { onClose: () => void }) {
       )}
       {cur === "Compensation" && (
         <div className="space-y-2">
-          <p className="text-xs text-muted-foreground">Initial values only. After onboarding, only the Payroll Manager changes these (Pay Parameters), with an audit reason.</p>
+          <p className="text-xs text-muted-foreground">Initial values only. After onboarding, only the Operations Manager changes these (Pay Parameters), with an audit reason.</p>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Base salary (KD)"><Input value={f.base} onChange={(e) => set({ base: e.target.value })} inputMode="decimal" /></Field>
             <Field label="Overtime component (KD)"><Input value={f.overtime} onChange={(e) => set({ overtime: e.target.value })} inputMode="decimal" /></Field>

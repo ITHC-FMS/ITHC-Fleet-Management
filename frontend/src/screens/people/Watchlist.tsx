@@ -21,7 +21,7 @@ const KIND_LABEL: Record<AlertItem["ownerKind"], string> = { worker: "Worker", v
 
 /** Roles see their own items; admin and CEO see everything. */
 const scopeFor = (role: string): AlertItem["ownerKind"][] | null =>
-  role === "hr" ? ["worker"] : role === "housing" ? ["property", "stay", "lease"] : role === "finance" ? ["contract"] : role === "fleet" ? ["vehicle"] : null;
+  role === "hr" ? ["worker"] : role === "housing" ? ["property", "stay", "lease"] : role === "operations" ? ["contract"] : role === "fleet" ? ["vehicle"] : null;
 
 export default function Watchlist({ role, readOnly, editedBy }: ScreenProps) {
   const all = useAlerts();

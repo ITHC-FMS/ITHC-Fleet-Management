@@ -16,8 +16,8 @@ import WorkersScreen from "./WorkersScreen";
 /** Keys: "<role>/<page>" (role-specific) or "<poolRole>/<page>" source key from pick() (shared). */
 export const opsScreens: ScreenMap = {
   "operations/home": OpsHome,
-  "payroll/home": PayrollHome,
-  "payroll/pay-parameters": PayParametersScreen,
+  "operations/payroll-overview": PayrollHome,
+  "operations/pay-parameters": PayParametersScreen,
   "operations/orders": OrdersScreen,
   "operations/assignments": AssignmentsScreen,
   "operations/schedule": ScheduleScreen,

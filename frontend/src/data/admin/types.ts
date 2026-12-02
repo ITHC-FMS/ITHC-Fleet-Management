@@ -1,15 +1,13 @@
 import type { BizDate } from "@/lib/dates";
 
-/** The seven manager roles Admin may create (the Group CEO and Company Admin are created by the dev team). */
-export const MANAGER_ROLES = ["operations", "finance", "payroll", "fleet", "hr", "client", "housing"] as const;
+/** The five manager roles Admin may create (the Group CEO and Company Admin are created by the dev team). */
+export const MANAGER_ROLES = ["operations", "fleet", "hr", "client", "housing"] as const;
 export type ManagerRole = (typeof MANAGER_ROLES)[number];
 
 export const ROLE_LABEL: Record<string, string> = {
   ceo: "Group CEO",
   admin: "Company Admin",
   operations: "Operations Manager",
-  finance: "Finance / Commercial Manager",
-  payroll: "Payroll Manager",
   fleet: "Fleet Manager",
   hr: "HR / Workforce Manager",
   client: "Client Manager",

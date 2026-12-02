@@ -32,7 +32,7 @@ export const peopleStatus: StatusMap = {
   "hr/documents": built(),
   "hr/watchlist": built({
     1: "HR sees worker items only (scoped view); vehicle, contract and building items are on the Admin watchlist, and lessor contracts are not included",
-    4: "Links to Fleet, Finance and Housing appear on the Admin view; HR's scoped view has none",
+    4: "Links to Fleet, Operations and Housing appear on the Admin view; HR's scoped view has none",
     5: "Notification centre and email alerts are not part of this screen",
     6: "Owner department is shown per item, but no notification is sent",
   }),
@@ -57,6 +57,6 @@ export const peopleStatus: StatusMap = {
     2: "Contracts without contact in 30 days are flagged on this page; the principal's own contact log (another area) does not read this flag",
   }),
   "client/renewals": built({
-    4: "'Notify Finance' stamps a date on the renewal; " + EMAIL,
+    4: "'Notify Operations' stamps a date on the renewal; " + EMAIL,
   }),
 };
