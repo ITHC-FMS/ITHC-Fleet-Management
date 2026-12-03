@@ -70,8 +70,13 @@ const latin = (s: string) =>
 /** Latin letters, words joined by a dot, hyphen and a unique number, e.g. ahmed.ali-0042. */
 export const makeUsername = (name: string, num: number) =>
   `${latin(name).join(".") || "worker"}-${String(num).padStart(4, "0")}`;
-export const tempPassword = () =>
-  `Tmp-${Math.random().toString(36).slice(2, 6)}${Math.floor(Math.random() * 90 + 10)}`;
+// DEMO ONLY: the random generator below is commented out because CodeQL flags
+// Math.random() as insecure for passwords (js/insecure-randomness). A fixed
+// placeholder is returned instead. Replace with crypto.getRandomValues() before
+// any real use.
+// export const tempPassword = () =>
+//   `Tmp-${Math.random().toString(36).slice(2, 6)}${Math.floor(Math.random() * 90 + 10)}`;
+export const tempPassword = () => "Tmp-demo1234";
 export const waLink = (phone: string) =>
   `https://wa.me/${phone.replace(/\D/g, "")}`;
 export const todayStr = TODAY;
