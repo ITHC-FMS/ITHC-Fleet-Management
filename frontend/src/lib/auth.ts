@@ -14,23 +14,86 @@ export interface DemoUser {
 const KEY = "ithc.demo.session";
 
 export const DEMO_USERS: Record<string, DemoUser> = {
-  ceo: { roleSlug: "ceo", name: "Khalid Al-Mutairi", username: "khalid.almutairi-0001", email: "ceo@demo.ithc", companyIds: ["cmp-ithc"] },
-  admin: { roleSlug: "admin", name: "Mariam Al-Hajri", username: "mariam.alhajri-0002", email: "admin@demo.ithc", companyIds: ["cmp-ithc"] },
-  operations: { roleSlug: "operations", name: "Faisal Al-Dosari", username: "faisal.aldosari-0003", email: "ops@demo.ithc", companyIds: ["cmp-ithc"] },
-  fleet: { roleSlug: "fleet", name: "Jassim Behbehani", username: "jassim.behbehani-0006", email: "fleet@demo.ithc", companyIds: ["cmp-ithc"] },
-  hr: { roleSlug: "hr", name: "Dalal Al-Ajmi", username: "dalal.alajmi-0007", email: "hr@demo.ithc", companyIds: ["cmp-ithc"] },
-  client: { roleSlug: "client", name: "Hamad Al-Rashidi", username: "hamad.alrashidi-0008", email: "client@demo.ithc", companyIds: ["cmp-ithc"] },
-  housing: { roleSlug: "housing", name: "Abdullah Al-Kandari", username: "abdullah.alkandari-0009", email: "housing@demo.ithc", companyIds: ["cmp-ithc"] },
-  supervisor: { roleSlug: "supervisor", name: "Peter Mwangi", username: "peter.mwangi-0010", email: "supervisor@demo.ithc", companyIds: ["cmp-ithc"] },
-  handover: { roleSlug: "handover", name: "Sunil Thapa", username: "sunil.thapa-0011", email: "desk@demo.ithc", companyIds: ["cmp-ithc"] },
-  worker: { roleSlug: "worker", name: "Rajesh Sharma", username: "rajesh.sharma-0012", email: "worker@demo.ithc", companyIds: ["cmp-ithc"] },
+  ceo: {
+    roleSlug: "ceo",
+    name: "Khalid Al-Mutairi",
+    username: "khalid.almutairi-0001",
+    email: "ceo@demo.ithc",
+    companyIds: ["cmp-ithc"],
+  },
+  admin: {
+    roleSlug: "admin",
+    name: "Mariam Al-Hajri",
+    username: "mariam.alhajri-0002",
+    email: "admin@demo.ithc",
+    companyIds: ["cmp-ithc"],
+  },
+  operations: {
+    roleSlug: "operations",
+    name: "Faisal Al-Dosari",
+    username: "faisal.aldosari-0003",
+    email: "ops@demo.ithc",
+    companyIds: ["cmp-ithc"],
+  },
+  fleet: {
+    roleSlug: "fleet",
+    name: "Jassim Behbehani",
+    username: "jassim.behbehani-0006",
+    email: "fleet@demo.ithc",
+    companyIds: ["cmp-ithc"],
+  },
+  hr: {
+    roleSlug: "hr",
+    name: "Dalal Al-Ajmi",
+    username: "dalal.alajmi-0007",
+    email: "hr@demo.ithc",
+    companyIds: ["cmp-ithc"],
+  },
+  client: {
+    roleSlug: "client",
+    name: "Hamad Al-Rashidi",
+    username: "hamad.alrashidi-0008",
+    email: "client@demo.ithc",
+    companyIds: ["cmp-ithc"],
+  },
+  housing: {
+    roleSlug: "housing",
+    name: "Abdullah Al-Kandari",
+    username: "abdullah.alkandari-0009",
+    email: "housing@demo.ithc",
+    companyIds: ["cmp-ithc"],
+  },
+  supervisor: {
+    roleSlug: "supervisor",
+    name: "Peter Mwangi",
+    username: "peter.mwangi-0010",
+    email: "supervisor@demo.ithc",
+    companyIds: ["cmp-ithc"],
+  },
+  handover: {
+    roleSlug: "handover",
+    name: "Sunil Thapa",
+    username: "sunil.thapa-0011",
+    email: "desk@demo.ithc",
+    companyIds: ["cmp-ithc"],
+  },
+  worker: {
+    roleSlug: "worker",
+    name: "Rajesh Sharma",
+    username: "rajesh.sharma-0012",
+    email: "worker@demo.ithc",
+    companyIds: ["cmp-ithc"],
+  },
 };
 
 /** Roles that may open other roles' pages for monitoring (see all-modules / directory pages). */
 export const MONITOR_ROLES = ["ceo", "admin"];
 
 const listeners = new Set<() => void>();
-let cached: { raw: string | null; user: DemoUser | null } = { raw: null, user: null };
+let cached: { raw: string | null; user: DemoUser | null } = {
+  raw: null,
+  user: null,
+};
 
 function read(): DemoUser | null {
   if (typeof window === "undefined") return null;
@@ -79,4 +142,6 @@ export function useSession(): DemoUser | null | undefined {
 }
 
 export const canOpenRole = (user: DemoUser, roleSlug: string) =>
-  roleSlug === user.roleSlug || roleSlug === "platform" || MONITOR_ROLES.includes(user.roleSlug);
+  roleSlug === user.roleSlug ||
+  roleSlug === "platform" ||
+  MONITOR_ROLES.includes(user.roleSlug);

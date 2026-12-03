@@ -8,7 +8,11 @@ import CompanyScreen from "./company";
 import GoLiveImportScreen from "./go-live-import";
 import NotificationsScreen from "./notifications";
 import AccountScreen from "./platform/account";
-import { FirstLoginScreen, ForgotPasswordScreen, SignInScreen } from "./platform/auth-previews";
+import {
+  FirstLoginScreen,
+  ForgotPasswordScreen,
+  SignInScreen,
+} from "./platform/auth-previews";
 import RoadmapScreen from "./platform/roadmap";
 import RulesScreen from "./platform/rules";
 import TechnicalScreen from "./platform/technical";

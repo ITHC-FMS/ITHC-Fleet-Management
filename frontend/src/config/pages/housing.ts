@@ -15,12 +15,28 @@ export const housing: Role = {
       phase: "phase1",
       requirements: [
         r("Property and unit register with capacity and cost", "§7.1c"),
-        r("HousingProperty / HousingUnit: address (a Location), capacity, monthly cost, lease dates, lease documents", "§5.3"),
-        r("Know at all times who lives where, at what cost, under which lease", "§3.7"),
+        r(
+          "HousingProperty / HousingUnit: address (a Location), capacity, monthly cost, lease dates, lease documents",
+          "§5.3",
+        ),
+        r(
+          "Know at all times who lives where, at what cost, under which lease",
+          "§3.7",
+        ),
         r("Adding a property means adding a Location record", "§3.8"),
       ],
       future: [],
-      shell: { columns: ["Property", "Address", "Units", "Capacity", "Monthly cost (KD)", "Lease end"], actions: ["Add property", "Add unit"] },
+      shell: {
+        columns: [
+          "Property",
+          "Address",
+          "Units",
+          "Capacity",
+          "Monthly cost (KD)",
+          "Lease end",
+        ],
+        actions: ["Add property", "Add unit"],
+      },
     },
     {
       slug: "occupancy",
@@ -34,7 +50,10 @@ export const housing: Role = {
         r("'Who lives where' view by property and by worker", "§7.1c"),
         r("Occupancy and vacancy reporting", "§7.1c"),
         r("Housing cost per head available to margin reports", "§7.1c"),
-        r("Connects to accommodation pay status in the earnings engine", "§3.7, §7.6"),
+        r(
+          "Connects to accommodation pay status in the earnings engine",
+          "§3.7, §7.6",
+        ),
       ],
       future: [],
       shell: {
@@ -55,7 +74,16 @@ export const housing: Role = {
         r("Superseded lease versions retained", "§7.1a"),
       ],
       future: [],
-      shell: { columns: ["Property", "Lease start", "Lease end", "Days left", "Document"], actions: ["Upload lease"] },
+      shell: {
+        columns: [
+          "Property",
+          "Lease start",
+          "Lease end",
+          "Days left",
+          "Document",
+        ],
+        actions: ["Upload lease"],
+      },
     },
     {
       slug: "documents",
@@ -64,33 +92,73 @@ export const housing: Role = {
       ref: "§2, §5.3a, §7.1a",
       phase: "phase1",
       requirements: [
-        r("PDF and image upload against driver, vehicle and contract records", "§7.1a"),
-        r("Worker documents: civil ID, driving licence, passport, visa and residency, health card", "§7.1a"),
-        r("Vehicle documents: registration, insurance, inspection certificate", "§7.1a"),
-        r("Contract documents: employment contracts, warnings, leave records", "§7.1a"),
-        r("Document carries type, issue and expiry dates, issuing authority, upload audit trail", "§5.3a"),
-        r("Version retention: a renewal supersedes the prior version and does not delete it", "§7.1a"),
-        r("Retrieval: current documents for any driver or vehicle in one place", "§7.1a"),
-        r("Out of scope: statutory filings, WPS, PIFSS, indemnity, ministry returns", "§7.1a"),
+        r(
+          "PDF and image upload against driver, vehicle and contract records",
+          "§7.1a",
+        ),
+        r(
+          "Worker documents: civil ID, driving licence, passport, visa and residency, health card",
+          "§7.1a",
+        ),
+        r(
+          "Vehicle documents: registration, insurance, inspection certificate",
+          "§7.1a",
+        ),
+        r(
+          "Contract documents: employment contracts, warnings, leave records",
+          "§7.1a",
+        ),
+        r(
+          "Document carries type, issue and expiry dates, issuing authority, upload audit trail",
+          "§5.3a",
+        ),
+        r(
+          "Version retention: a renewal supersedes the prior version and does not delete it",
+          "§7.1a",
+        ),
+        r(
+          "Retrieval: current documents for any driver or vehicle in one place",
+          "§7.1a",
+        ),
+        r(
+          "Out of scope: statutory filings, WPS, PIFSS, indemnity, ministry returns",
+          "§7.1a",
+        ),
       ],
       future: [],
-      shell: { columns: ["Owner", "Type", "Issued", "Expires", "Authority", "Version"], actions: ["Upload document"] },
+      shell: {
+        columns: ["Owner", "Type", "Issued", "Expires", "Authority", "Version"],
+        actions: ["Upload document"],
+      },
     },
     {
       slug: "watchlist",
       title: "Compliance Watchlist",
-      summary: "Whose documents expire in the next 30 and 60 days, and what is missing.",
+      summary:
+        "Whose documents expire in the next 30 and 60 days, and what is missing.",
       ref: "§5.3a, §7.1a",
       phase: "phase1",
       requirements: [
-        r("A single screen answering whose documents expire in the next 30 and 60 days and what is missing entirely", "§7.1a"),
+        r(
+          "A single screen answering whose documents expire in the next 30 and 60 days and what is missing entirely",
+          "§7.1a",
+        ),
         r("Tiered expiry alerting with configurable tiers", "§7.1a"),
-        r("Reference tiers: civil ID and licence at 30 days; passport, visa and health card at 60 days", "§7.1a"),
+        r(
+          "Reference tiers: civil ID and licence at 30 days; passport, visa and health card at 60 days",
+          "§7.1a",
+        ),
         r("DocumentAlert is derived, not stored", "§5.3a"),
-        r("Notification centre for alerts, in the app and by email", "§10.1, decision"),
+        r(
+          "Notification centre for alerts, in the app and by email",
+          "§10.1, decision",
+        ),
       ],
       future: [],
-      shell: { kpis: ["Expiring ≤30 days", "Expiring ≤60 days", "Missing"], columns: ["Owner", "Document", "Expires", "Days left", "Tier"] },
+      shell: {
+        kpis: ["Expiring ≤30 days", "Expiring ≤60 days", "Missing"],
+        columns: ["Owner", "Document", "Expires", "Days left", "Tier"],
+      },
     },
   ],
 };

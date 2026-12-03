@@ -7,8 +7,23 @@ export default function LoginPage() {
   const page = getPage("platform", "sign-in")!;
   return (
     <>
-      <LoginPicker roles={roles.filter((r) => r.slug !== "platform").map(({ slug, title, use, layout, count }) => ({ slug, title, use, layout, count }))} />
-      <RequirementsSlideOver id="platform/sign-in" title={page.title} requirements={requirementViews("platform", page)} future={page.future} />
+      <LoginPicker
+        roles={roles
+          .filter((r) => r.slug !== "platform")
+          .map(({ slug, title, use, layout, count }) => ({
+            slug,
+            title,
+            use,
+            layout,
+            count,
+          }))}
+      />
+      <RequirementsSlideOver
+        id="platform/sign-in"
+        title={page.title}
+        requirements={requirementViews("platform", page)}
+        future={page.future}
+      />
     </>
   );
 }

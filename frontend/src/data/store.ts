@@ -39,7 +39,10 @@ export function resetAllDemoData() {
   registry.forEach((c) => c.reset());
 }
 
-export function defineCollection<T extends WithId>(name: string, seed: () => T[]): Collection<T> {
+export function defineCollection<T extends WithId>(
+  name: string,
+  seed: () => T[],
+): Collection<T> {
   const key = PREFIX + name;
   let seedCache: T[] | null = null;
   const getSeed = () => (seedCache ??= seed());
@@ -78,7 +81,8 @@ export function defineCollection<T extends WithId>(name: string, seed: () => T[]
 
   const col: Collection<T> = {
     name,
-    useAll: () => useSyncExternalStore(subscribe, read, () => getSeed() ?? (EMPTY as T[])),
+    useAll: () =>
+      useSyncExternalStore(subscribe, read, () => getSeed() ?? (EMPTY as T[])),
     list: async () => read(),
     get: async (id) => read().find((x) => x.id === id),
     getSync: (id) => read().find((x) => x.id === id),

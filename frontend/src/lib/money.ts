@@ -8,7 +8,10 @@ export const kdToFils = (kd: number): Fils => Math.round(kd * 1000);
 export const filsToKd = (fils: Fils): number => fils / 1000;
 
 /** "1,234.500" (no currency label). */
-export function formatKD(fils: Fils, opts: { symbol?: boolean; sign?: boolean } = {}): string {
+export function formatKD(
+  fils: Fils,
+  opts: { symbol?: boolean; sign?: boolean } = {},
+): string {
   const neg = fils < 0;
   const abs = Math.abs(Math.round(fils));
   const whole = Math.floor(abs / 1000).toLocaleString("en-US");
@@ -25,4 +28,5 @@ export function parseKD(input: string): Fils {
 }
 
 /** Fils amount shown as a bare "250 fils" style rate (bonus rates are quoted in fils). */
-export const formatFils = (fils: Fils) => `${Math.round(fils).toLocaleString("en-US")} fils`;
+export const formatFils = (fils: Fils) =>
+  `${Math.round(fils).toLocaleString("en-US")} fils`;

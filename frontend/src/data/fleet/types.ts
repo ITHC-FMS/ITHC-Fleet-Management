@@ -6,8 +6,16 @@ import type { Fils } from "@/lib/money";
 export type Stamp = string;
 
 export type Grade = "ok" | "minor" | "major";
-export interface Photo { name: string; thumb?: string }
-export interface ChecklistItem { key: string; label: string; grade: Grade; note?: string }
+export interface Photo {
+  name: string;
+  thumb?: string;
+}
+export interface ChecklistItem {
+  key: string;
+  label: string;
+  grade: Grade;
+  note?: string;
+}
 export type InspectionResult = "pass" | "minor" | "fail";
 export type SyncState = "synced" | "queued" | "syncing" | "failed" | "held";
 
@@ -69,7 +77,8 @@ export interface Incident {
   status: IncidentStatus;
   receivedOn?: BizDate;
   serviceJobId?: string;
-  attributedTo?: "driver" | "previous_driver" | "third_party" | "wear" | "undetermined";
+  attributedTo?:
+    "driver" | "previous_driver" | "third_party" | "wear" | "undetermined";
   attributionNote?: string;
   reassignedNote?: string;
   recordedBy: string;
@@ -119,7 +128,7 @@ export interface TransportRoute {
   days: string;
   heads: number;
   driverCostFils: Fils; // monthly
-  fuelCostFils: Fils;   // monthly
+  fuelCostFils: Fils; // monthly
   status: "active" | "draft" | "suspended";
   version: number;
 }
@@ -148,28 +157,37 @@ export interface LessorContract {
   terms: string;
   renewalOfId?: string;
   status: "active" | "superseded";
-  documents: { name: string; type: string; issued: BizDate; expires: BizDate }[];
+  documents: {
+    name: string;
+    type: string;
+    issued: BizDate;
+    expires: BizDate;
+  }[];
   version: number;
 }
 
 /** Which lessor contract a rented vehicle is on. id = vehicle id. */
-export interface LeaseLink { id: string; contractId: string }
+export interface LeaseLink {
+  id: string;
+  contractId: string;
+}
 
 /** Cost schedule per vehicle. id = vehicle id. Fields used depend on the ownership type. */
 export interface CostSchedule {
   id: string;
   ownership: OwnershipType;
-  monthlyCharge?: Fils;   // rented
+  monthlyCharge?: Fils; // rented
   returnConditions?: string; // rented
-  purchasePrice?: Fils;   // cash
-  residual?: Fils;        // cash
-  lifeMonths?: number;    // cash
-  deposit?: Fils;         // financed
-  instalment?: Fils;      // financed
-  termMonths?: number;    // financed
+  purchasePrice?: Fils; // cash
+  residual?: Fils; // cash
+  lifeMonths?: number; // cash
+  deposit?: Fils; // financed
+  instalment?: Fils; // financed
+  termMonths?: number; // financed
 }
 
-export type DocType = "registration" | "insurance" | "inspection_cert" | "lease";
+export type DocType =
+  "registration" | "insurance" | "inspection_cert" | "lease";
 export interface VehicleDocument {
   id: string;
   vehicleId: string;

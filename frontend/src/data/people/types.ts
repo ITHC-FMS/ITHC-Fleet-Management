@@ -4,8 +4,8 @@ import type { Fils } from "@/lib/money";
 /** Entities owned by the people area. Core ids (workers, contracts, clients, locations, vehicles) are referenced by id. */
 
 export interface HousingProperty {
-  id: string;            // "hp-0001"
-  locationId: string;    // core Location (kind housing)
+  id: string; // "hp-0001"
+  locationId: string; // core Location (kind housing)
   name: string;
   address: string;
   landlord: string;
@@ -13,16 +13,16 @@ export interface HousingProperty {
 }
 
 export interface HousingUnit {
-  id: string;            // "hu-0001"
+  id: string; // "hu-0001"
   propertyId: string;
   unitNo: string;
-  beds: number;          // capacity
+  beds: number; // capacity
   note?: string;
 }
 
 /** A lease document period for a property. Renewal supersedes; old versions retained. */
 export interface Lease {
-  id: string;            // "ls-0001"
+  id: string; // "ls-0001"
   propertyId: string;
   leaseNo: string;
   landlord: string;
@@ -37,8 +37,8 @@ export interface Lease {
 
 /** HousingOccupancy: date-ranged bed assignment. End date inclusive, null = still living there. */
 export interface Occupancy {
-  id: string;            // "occ-0001"
-  workerId: string;      // "" for a guest
+  id: string; // "occ-0001"
+  workerId: string; // "" for a guest
   guestName?: string;
   propertyId: string;
   unitId: string;
@@ -51,7 +51,7 @@ export interface Occupancy {
 
 /** Stay contract: worker (or guest) accommodation period. */
 export interface Stay {
-  id: string;            // "stay-0001"
+  id: string; // "stay-0001"
   kind: "worker" | "guest";
   workerId?: string;
   guestName?: string;
@@ -62,7 +62,7 @@ export interface Stay {
   end: BizDate;
   status: "active" | "ended";
   renewedFromId?: string;
-  fileName?: string;     // stay document (name only in the demo)
+  fileName?: string; // stay document (name only in the demo)
   version: number;
 }
 
@@ -81,7 +81,7 @@ export interface DocType {
 }
 
 export interface DocRecord {
-  id: string;            // "doc-0001"
+  id: string; // "doc-0001"
   ownerKind: OwnerKind;
   ownerId: string;
   typeKey: string;
@@ -91,7 +91,7 @@ export interface DocRecord {
   fileName: string;
   fileSize: number;
   mime: string;
-  dataUrl?: string;      // only for small uploads
+  dataUrl?: string; // only for small uploads
   version: number;
   status: "current" | "superseded";
   supersededById?: string;
@@ -100,27 +100,34 @@ export interface DocRecord {
   notes?: string;
 }
 
-export interface DocAudit { id: string; docId: string; at: string; by: string; action: string; reason?: string; }
+export interface DocAudit {
+  id: string;
+  docId: string;
+  at: string;
+  by: string;
+  action: string;
+  reason?: string;
+}
 
 export interface Placement {
-  id: string;            // "plc-0001"
+  id: string; // "plc-0001"
   workerId: string;
   clientId: string;
   contractId: string;
   siteLocationId: string;
   from: BizDate;
-  to: BizDate | null;    // inclusive
+  to: BizDate | null; // inclusive
   version: number;
 }
 
 export type Stage = "lead" | "proposal" | "negotiation" | "signed" | "lost";
 export interface Opportunity {
-  id: string;            // "opp-0001"
-  clientId: string;      // core client id, or "" for a prospect
+  id: string; // "opp-0001"
+  clientId: string; // core client id, or "" for a prospect
   prospectName?: string;
   contractType: "fixed_labour" | "hourly";
   heads: number;
-  revenuePerHead: Fils;  // per head per month
+  revenuePerHead: Fils; // per head per month
   breakEvenPerHead: Fils;
   startDate: BizDate;
   stage: Stage;
@@ -135,17 +142,17 @@ export interface Opportunity {
 }
 
 export interface SeatRequirement {
-  id: string;            // "seat-0001"
+  id: string; // "seat-0001"
   contractId: string;
   from: BizDate;
   to: BizDate;
   heads: number;
-  volumeFloor: number;   // client minimum heads
+  volumeFloor: number; // client minimum heads
   note?: string;
 }
 
 export interface ContactEntry {
-  id: string;            // "cl-0001"
+  id: string; // "cl-0001"
   date: BizDate;
   clientId: string;
   contractId: string;
@@ -156,17 +163,22 @@ export interface ContactEntry {
 }
 
 export interface Renewal {
-  id: string;            // "ren-0001"
+  id: string; // "ren-0001"
   contractId: string;
   status: "upcoming" | "in_talks" | "renewed" | "lost";
   note?: string;
   financeNotifiedOn?: BizDate;
 }
 
-export interface BenchRecord { id: string; workerId: string; since: BizDate; reason: string; }
+export interface BenchRecord {
+  id: string;
+  workerId: string;
+  since: BizDate;
+  reason: string;
+}
 
 export interface Escalation {
-  id: string;            // "esc-0001"
+  id: string; // "esc-0001"
   kind: "seat_floor" | "gate_low" | "gate_approval";
   refId: string;
   date: BizDate;
@@ -175,13 +187,13 @@ export interface Escalation {
 }
 
 export interface SiteSupervisor {
-  id: string;            // "sup-0001"
+  id: string; // "sup-0001"
   name: string;
   email: string;
   username: string;
   roleLabel: string;
   siteLocationId: string;
-  clientId?: string;     // trusted client contact
+  clientId?: string; // trusted client contact
   status: "active" | "offboarded";
   loginActive: boolean;
   mustChangePassword: boolean;
@@ -190,10 +202,17 @@ export interface SiteSupervisor {
   version: number;
 }
 
-export interface UserAudit { id: string; at: string; by: string; subjectId: string; action: string; detail: string; }
+export interface UserAudit {
+  id: string;
+  at: string;
+  by: string;
+  subjectId: string;
+  action: string;
+  detail: string;
+}
 
 export interface PeopleSettings {
-  id: string;            // "cfg-people"
+  id: string; // "cfg-people"
   /** Alert lead days per doc type key (configurable tiers). */
   tiers: Record<string, number>;
   /** Contract economics gate thresholds in hundredths: 200 = 2.0x. */

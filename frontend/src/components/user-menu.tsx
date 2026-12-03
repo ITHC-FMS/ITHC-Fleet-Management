@@ -16,14 +16,37 @@ export function UserMenu({ roleTitle }: { roleTitle: string }) {
         <p className="text-sm font-medium">{user?.name ?? "…"}</p>
         <p className="text-xs text-muted-foreground">{roleTitle} · Demo</p>
       </div>
-      <Link href="/platform/rules" className="hidden text-xs text-muted-foreground hover:underline md:block">Platform rules</Link>
-      <Button variant="ghost" size="icon" title="Reset demo data" onClick={() => { if (confirm("Reset all demo data to its starting state?")) { resetAllDemoData(); router.refresh(); } }}>
+      <Link
+        href="/platform/rules"
+        className="hidden text-xs text-muted-foreground hover:underline md:block"
+      >
+        Platform rules
+      </Link>
+      <Button
+        variant="ghost"
+        size="icon"
+        title="Reset demo data"
+        onClick={() => {
+          if (confirm("Reset all demo data to its starting state?")) {
+            resetAllDemoData();
+            router.refresh();
+          }
+        }}
+      >
         <RefreshCw />
       </Button>
       <Button variant="outline" size="sm" onClick={() => router.push("/login")}>
         <Repeat /> Switch role
       </Button>
-      <Button variant="ghost" size="icon" title="Sign out" onClick={() => { signOut(); router.replace("/login"); }}>
+      <Button
+        variant="ghost"
+        size="icon"
+        title="Sign out"
+        onClick={() => {
+          signOut();
+          router.replace("/login");
+        }}
+      >
         <LogOut />
       </Button>
     </div>

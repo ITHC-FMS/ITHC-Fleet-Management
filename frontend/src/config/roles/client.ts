@@ -15,7 +15,11 @@ export const client: Role = {
       ref: "§7.14",
       phase: "p1",
       requirements: [
-        r("Seat-fill per contract (target 95%) and gaps against client minimums", "§7.14", "p1"),
+        r(
+          "Seat-fill per contract (target 95%) and gaps against client minimums",
+          "§7.14",
+          "p1",
+        ),
         r("Bench size and cost (target 10–15%)", "§7.14", "p1"),
         r("Pipeline in seats", "§7.14", "p1"),
         r("Renewal calendar", "§7.14", "p1"),
@@ -28,8 +32,16 @@ export const client: Role = {
     pick("client", "placements"),
     pick("client", "pipeline", {
       extra: [
-        r("Mark an opportunity as signed; it is handed to the Operations Manager to create the contract", "§5.4, decision", "p1"),
-        r("Request written approval from the Group CEO below 2.0×", "§7.14, decision", "p1"),
+        r(
+          "Mark an opportunity as signed; it is handed to the Operations Manager to create the contract",
+          "§5.4, decision",
+          "p1",
+        ),
+        r(
+          "Request written approval from the Group CEO below 2.0×",
+          "§7.14, decision",
+          "p1",
+        ),
       ],
     }),
     pick("client", "seat-fill"),

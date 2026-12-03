@@ -15,11 +15,22 @@ export const fleet: Role = {
       phase: "phase1",
       requirements: [
         r("Receive vehicles routed from an incident", "§7.4"),
-        r("Show incident, handover event, damage assessment and photographs", "§5.3"),
+        r(
+          "Show incident, handover event, damage assessment and photographs",
+          "§5.3",
+        ),
         r("Vehicle is off the available pool while here", "§7.4"),
       ],
       future: [],
-      shell: { columns: ["Vehicle", "Incident", "Received", "Damage", "Replacement issued"] },
+      shell: {
+        columns: [
+          "Vehicle",
+          "Incident",
+          "Received",
+          "Damage",
+          "Replacement issued",
+        ],
+      },
     },
     {
       slug: "jobs",
@@ -28,15 +39,31 @@ export const fleet: Role = {
       ref: "§5.3, §7.4",
       phase: "phase1",
       requirements: [
-        r("ServiceJob: vehicle out of service, work performed, cost, return-to-fleet date", "§5.3"),
+        r(
+          "ServiceJob: vehicle out of service, work performed, cost, return-to-fleet date",
+          "§5.3",
+        ),
         r("Service job tracked to completion", "§7.4"),
         r("Service cost feeds Cost per vehicle", "§5.3"),
-        r("A job starts from a damaged-vehicle record or an accident in service", "§7.4"),
+        r(
+          "A job starts from a damaged-vehicle record or an accident in service",
+          "§7.4",
+        ),
         r("The vehicle's status is under repair while the job is open", "§5.3"),
         r("Any replacement vehicle issued is recorded against the job", "§7.4"),
       ],
       future: [],
-      shell: { columns: ["Vehicle", "Work", "Cost (KD)", "Opened", "Return date", "Status"], actions: ["New service job"] },
+      shell: {
+        columns: [
+          "Vehicle",
+          "Work",
+          "Cost (KD)",
+          "Opened",
+          "Return date",
+          "Status",
+        ],
+        actions: ["New service job"],
+      },
     },
     {
       slug: "return",
@@ -49,11 +76,17 @@ export const fleet: Role = {
         r("Vehicle status moves from under repair to in service", "§5.3"),
         r("Return recorded with date", "§5.3"),
         r("The vehicle goes back to the pool of its home desk", "§7.2"),
-        r("A leased vehicle returns to the assignable list only while its lessor contract is valid", "decision"),
+        r(
+          "A leased vehicle returns to the assignable list only while its lessor contract is valid",
+          "decision",
+        ),
         r("Audit log on the status change", "§5.5"),
       ],
       future: [],
-      shell: { columns: ["Vehicle", "Service job", "Completed", "Home desk"], actions: ["Return to fleet"] },
+      shell: {
+        columns: ["Vehicle", "Service job", "Completed", "Home desk"],
+        actions: ["Return to fleet"],
+      },
     },
   ],
 };

@@ -9,16 +9,83 @@ const TONES: Record<Tone, string> = {
   info: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300",
 };
 
-export function StatusBadge({ children, tone = "neutral", className }: { children: React.ReactNode; tone?: Tone; className?: string }) {
-  return <span className={cn("inline-flex items-center whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium", TONES[tone], className)}>{children}</span>;
+export function StatusBadge({
+  children,
+  tone = "neutral",
+  className,
+}: {
+  children: React.ReactNode;
+  tone?: Tone;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium",
+        TONES[tone],
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
 }
 
 /** Common status words to a tone, so screens stay consistent. */
 export function toneFor(status: string): Tone {
   const s = status.toLowerCase().replace(/[_\s]/g, "");
-  if (["active", "built", "open", "approved", "signed", "present", "inservice", "paid", "done", "closed", "returned", "settled", "verified"].includes(s)) return "good";
-  if (["pending", "probation", "training", "draft", "partial", "standby", "sickleave", "annualleave", "expiring", "underrepair", "repaying", "review"].includes(s)) return "warn";
-  if (["blocked", "terminated", "absconded", "absent", "expired", "rejected", "missing", "overdue", "damaged", "inactive", "offfleet"].includes(s)) return "bad";
+  if (
+    [
+      "active",
+      "built",
+      "open",
+      "approved",
+      "signed",
+      "present",
+      "inservice",
+      "paid",
+      "done",
+      "closed",
+      "returned",
+      "settled",
+      "verified",
+    ].includes(s)
+  )
+    return "good";
+  if (
+    [
+      "pending",
+      "probation",
+      "training",
+      "draft",
+      "partial",
+      "standby",
+      "sickleave",
+      "annualleave",
+      "expiring",
+      "underrepair",
+      "repaying",
+      "review",
+    ].includes(s)
+  )
+    return "warn";
+  if (
+    [
+      "blocked",
+      "terminated",
+      "absconded",
+      "absent",
+      "expired",
+      "rejected",
+      "missing",
+      "overdue",
+      "damaged",
+      "inactive",
+      "offfleet",
+    ].includes(s)
+  )
+    return "bad";
   return "neutral";
 }
-export const prettify = (s: string) => s.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+export const prettify = (s: string) =>
+  s.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());

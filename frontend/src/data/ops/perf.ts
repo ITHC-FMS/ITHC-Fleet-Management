@@ -22,9 +22,17 @@ export function scoreOf(w: WeeklyPerf) {
   const total = Object.values(parts).reduce((a, b) => a + b, 0) / 5;
   return { parts, score: Math.round(total * 10) / 10 };
 }
-export const batchForScore = (score: number) => (score >= THRESHOLDS.batch1 ? "Batch 1" : score >= THRESHOLDS.batch2 ? "Batch 2" : "Batch 3");
+export const batchForScore = (score: number) =>
+  score >= THRESHOLDS.batch1
+    ? "Batch 1"
+    : score >= THRESHOLDS.batch2
+      ? "Batch 2"
+      : "Batch 3";
 /** Distance (points) above the nearest demotion threshold for the current batch; small = at risk. */
-export function demotionMargin(batch: string | undefined, score: number): number | null {
+export function demotionMargin(
+  batch: string | undefined,
+  score: number,
+): number | null {
   if (batch === "Batch 1") return score - THRESHOLDS.batch1;
   if (batch === "Batch 2") return score - THRESHOLDS.batch2;
   return null;

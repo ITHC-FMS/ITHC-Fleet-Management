@@ -8,7 +8,9 @@ export const supervisor: Role = {
   use: "Records attendance for placed workers at a client site. May be an ITHC employee or a trusted client contact with restricted access.",
   layout: "mobile",
   pages: [
-    pick("supervisor", "attendance", { patch: { title: "Home — Daily Attendance" } }),
+    pick("supervisor", "attendance", {
+      patch: { title: "Home — Daily Attendance" },
+    }),
     pick("supervisor", "summary"),
   ],
 };
