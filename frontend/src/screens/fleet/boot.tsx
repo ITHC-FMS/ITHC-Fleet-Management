@@ -16,13 +16,20 @@ function useReconcile() {
       for (const i of incs) {
         if (i.status === "closed") continue;
         const v = vehicles.getSync(i.vehicleId);
-        if (v && v.status === "in_service") await vehicles.save({ ...v, status: "under_repair", version: v.version + 1 });
+        if (v && v.status === "in_service")
+          await vehicles.save({
+            ...v,
+            status: "under_repair",
+            version: v.version + 1,
+          });
       }
     })();
   }, [incs]);
 }
 
-export function withFleet(Screen: ComponentType<ScreenProps>): ComponentType<ScreenProps> {
+export function withFleet(
+  Screen: ComponentType<ScreenProps>,
+): ComponentType<ScreenProps> {
   function Wrapped(props: ScreenProps) {
     useReconcile();
     return <Screen {...props} />;

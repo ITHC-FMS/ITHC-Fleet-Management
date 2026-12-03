@@ -15,7 +15,9 @@ export const peopleStatus: StatusMap = {
     5: "No link to accommodation pay status in the earnings engine (payroll area)",
   }),
   "housing/leases": built({
-    5: "Housing Manager is told through an in-app banner on this page only; " + EMAIL,
+    5:
+      "Housing Manager is told through an in-app banner on this page only; " +
+      EMAIL,
   }),
   "housing/stays": built({
     3: "Expiring and lapsed stays are flagged on this page only; " + EMAIL,

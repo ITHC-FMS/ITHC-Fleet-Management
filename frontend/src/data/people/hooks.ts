@@ -16,7 +16,17 @@ export function useAlerts() {
   const ss = stays.useAll();
   const settings = useSettings();
   return useMemo(
-    () => buildAlerts({ docs, workers: ws, vehicles: vs, contracts: cs, leases: ls, properties: ps, stays: ss, settings }),
+    () =>
+      buildAlerts({
+        docs,
+        workers: ws,
+        vehicles: vs,
+        contracts: cs,
+        leases: ls,
+        properties: ps,
+        stays: ss,
+        settings,
+      }),
     [docs, ws, vs, cs, ls, ps, ss, settings],
   );
 }

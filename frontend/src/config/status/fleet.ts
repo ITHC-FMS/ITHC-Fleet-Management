@@ -1,6 +1,7 @@
 import { built, type StatusMap } from "./types";
 
-const EMAIL = "Alert is shown in the app only; no email is actually sent in the demo.";
+const EMAIL =
+  "Alert is shown in the app only; no email is actually sent in the demo.";
 
 /** Written by the fleet agent: one entry per "<role>/<page>" it built. */
 export const fleetStatus: StatusMap = {

@@ -14,6 +14,8 @@ export interface PageStatus {
 export type StatusMap = Record<string, PageStatus>;
 
 /** All requirements built, except those listed (index -> what is missing). */
-export const built = (pending: Record<number, string> = {}): PageStatus => ({ pending });
+export const built = (pending: Record<number, string> = {}): PageStatus => ({
+  pending,
+});
 /** Whole page not built yet. */
 export const NOT_BUILT: PageStatus | undefined = undefined;

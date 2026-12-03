@@ -5,7 +5,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/config";
 
-export function RoleSwitcher({ roles, current }: { roles: { slug: string; title: string }[]; current: string }) {
+export function RoleSwitcher({
+  roles,
+  current,
+}: {
+  roles: { slug: string; title: string }[];
+  current: string;
+}) {
   const router = useRouter();
   return (
     <select

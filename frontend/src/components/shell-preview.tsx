@@ -22,7 +22,9 @@ export function ShellPreview({ shell }: { shell: PageShell }) {
           {kpis.map((label) => (
             <div key={label} className="rounded-lg border bg-card p-4">
               <p className="text-xs text-muted-foreground">{label}</p>
-              <p className="mt-1 text-2xl font-semibold text-muted-foreground/50">—</p>
+              <p className="mt-1 text-2xl font-semibold text-muted-foreground/50">
+                —
+              </p>
             </div>
           ))}
         </div>
@@ -33,7 +35,10 @@ export function ShellPreview({ shell }: { shell: PageShell }) {
             <thead className="bg-muted/50 text-left">
               <tr>
                 {columns.map((c) => (
-                  <th key={c} className="whitespace-nowrap px-4 py-2 font-medium">
+                  <th
+                    key={c}
+                    className="whitespace-nowrap px-4 py-2 font-medium"
+                  >
                     {c}
                   </th>
                 ))}
@@ -41,7 +46,10 @@ export function ShellPreview({ shell }: { shell: PageShell }) {
             </thead>
             <tbody>
               <tr>
-                <td colSpan={columns.length} className="px-4 py-10 text-center text-muted-foreground">
+                <td
+                  colSpan={columns.length}
+                  className="px-4 py-10 text-center text-muted-foreground"
+                >
                   No data. Layout placeholder only.
                 </td>
               </tr>

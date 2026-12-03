@@ -1,12 +1,17 @@
 import { built, type StatusMap } from "./types";
 
 const DEMO = "demo mode only";
-const alertsSeeded = "Alerts are seeded demo data keyed to core ids; they are not generated from the other modules' live records";
+const alertsSeeded =
+  "Alerts are seeded demo data keyed to core ids; they are not generated from the other modules' live records";
 
 /** Written by the admin agent: one entry per "<role>/<page>" it built. */
 export const adminStatus: StatusMap = {
-  "admin/home": built({ 4: "Links to the Contracts and Documents pages (owned elsewhere); editing and audit happen there, not on this page" }),
-  "admin/clients": built({ 3: "Linked stores and zones are free-text names on the client, not linked to the Operations Stores & Zones records" }),
+  "admin/home": built({
+    4: "Links to the Contracts and Documents pages (owned elsewhere); editing and audit happen there, not on this page",
+  }),
+  "admin/clients": built({
+    3: "Linked stores and zones are free-text names on the client, not linked to the Operations Stores & Zones records",
+  }),
   "admin/users": built({
     7: `Must-change flag is stored and shown (with expiry); enforcement at sign-in needs a real backend (${DEMO})`,
     13: "Data-model rule only; nothing to show on this page",
@@ -18,7 +23,9 @@ export const adminStatus: StatusMap = {
     7: "Company scoping is shown per company and per user; not enforced in the demo",
   }),
   "admin/company": built(),
-  "admin/assignment-audit": built({ 0: "Seeded entries only; other modules do not yet write assignment changes to this log" }),
+  "admin/assignment-audit": built({
+    0: "Seeded entries only; other modules do not yet write assignment changes to this log",
+  }),
   "admin/go-live-import": built({
     1: "CSV upload only (no .xlsx parsing). Only workers and vehicles write to live records; lessor contracts, buildings, stays, assignments and advances are validated and staged but not applied to their modules",
     5: "Opening advance balances are totalled on the load record; not posted to the Advances ledger",
@@ -26,14 +33,21 @@ export const adminStatus: StatusMap = {
   "admin/notifications": built({ 3: alertsSeeded }),
   "operations/notifications": built({ 3: alertsSeeded }),
   "fleet/notifications": built({ 3: alertsSeeded }),
-  "hr/notifications": built({ 3: alertsSeeded, 7: "Alert links to the worker documents page; the Renew / Block / Terminate choices are not offered from the alert" }),
+  "hr/notifications": built({
+    3: alertsSeeded,
+    7: "Alert links to the worker documents page; the Renew / Block / Terminate choices are not offered from the alert",
+  }),
   "housing/notifications": built({ 3: alertsSeeded }),
   "supervisor/attendance": built({
     3: "Records go to the admin-area attendance collection; the earnings engine and revenue screens are not wired to read it",
     5: "Open question in the spec: there is no capture route for sites without ITHC staff",
   }),
-  "supervisor/summary": built({ 4: "Summary exports CSV; the Operations reconciliation screen does not read it yet" }),
-  "worker/shift": built({ 5: `Worker sign-in with username and password is ${DEMO}; the demo user is matched to a seeded worker by username or name, otherwise the first driver is shown` }),
+  "supervisor/summary": built({
+    4: "Summary exports CSV; the Operations reconciliation screen does not read it yet",
+  }),
+  "worker/shift": built({
+    5: `Worker sign-in with username and password is ${DEMO}; the demo user is matched to a seeded worker by username or name, otherwise the first driver is shown`,
+  }),
   "worker/vehicle": built(),
   "worker/acknowledge": built({
     2: "Acknowledgement is stored with the handover event reference in the admin-area collection; not linked to the Handover area's events",
@@ -64,7 +78,9 @@ export const adminStatus: StatusMap = {
     2: `Temporary password expiry and single use need a real backend (${DEMO})`,
     3: `No sign-in to continue from (${DEMO})`,
   }),
-  "platform/account": built({ 2: `No password exists to change (${DEMO}); the form is shown disabled` }),
+  "platform/account": built({
+    2: `No password exists to change (${DEMO}); the form is shown disabled`,
+  }),
   "platform/technical": built({
     5: "Not measured here; recorded by hand in the acceptance gate tracker",
     6: "Not measured here; recorded by hand in the acceptance gate tracker",

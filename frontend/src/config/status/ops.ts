@@ -1,7 +1,9 @@
 import { built, type StatusMap } from "./types";
 
-const XLSX = "CSV, TSV and paste-from-Excel only; .xlsx workbooks are not parsed (no spreadsheet package available)";
-const ATTENDANCE = "Derived from each worker's status timeline, not from site supervisor attendance records (supervisor module is a separate area)";
+const XLSX =
+  "CSV, TSV and paste-from-Excel only; .xlsx workbooks are not parsed (no spreadsheet package available)";
+const ATTENDANCE =
+  "Derived from each worker's status timeline, not from site supervisor attendance records (supervisor module is a separate area)";
 const WORKERS_RO = built();
 const ASSIGN_RO = built();
 
@@ -26,7 +28,9 @@ export const opsStatus: StatusMap = {
     12: "No reference figures were supplied; the engine is exact in integer fils and the self-check covers five hand-derived scenarios only",
     17: "PDF payslips open as a printable page (browser Save as PDF) and Excel is an HTML table saved as .xls; the letterhead is a text header, no logo or real template",
   }),
-  "operations/advances": built({ 4: `Deduction import uses the shared wizard. ${XLSX}` }),
+  "operations/advances": built({
+    4: `Deduction import uses the shared wizard. ${XLSX}`,
+  }),
   "operations/pay-parameters": built(),
   "operations/payroll-config": built({
     3: "Deduction types flow through advances, deductions and payroll with no code change; bonus types are stored but the engine only consumes its built-in bonus components",

@@ -1,7 +1,13 @@
 import type { BizDate } from "@/lib/dates";
 
 /** The five manager roles Admin may create (the Group CEO and Company Admin are created by the dev team). */
-export const MANAGER_ROLES = ["operations", "fleet", "hr", "client", "housing"] as const;
+export const MANAGER_ROLES = [
+  "operations",
+  "fleet",
+  "hr",
+  "client",
+  "housing",
+] as const;
 export type ManagerRole = (typeof MANAGER_ROLES)[number];
 
 export const ROLE_LABEL: Record<string, string> = {
@@ -100,15 +106,24 @@ export interface CreationRule {
 }
 
 export type AlertDocType =
-  | "civil_id" | "licence" | "passport" | "visa" | "health_card"
-  | "vehicle_insurance" | "vehicle_registration" | "lessor_contract"
-  | "client_contract" | "building_contract" | "stay_contract";
+  | "civil_id"
+  | "licence"
+  | "passport"
+  | "visa"
+  | "health_card"
+  | "vehicle_insurance"
+  | "vehicle_registration"
+  | "lessor_contract"
+  | "client_contract"
+  | "building_contract"
+  | "stay_contract";
 
 export interface AppNotification {
   id: string;
   recipientRole: string;
   docType: AlertDocType;
-  recordKind: "worker" | "vehicle" | "contract" | "lessor" | "building" | "stay";
+  recordKind:
+    "worker" | "vehicle" | "contract" | "lessor" | "building" | "stay";
   recordId: string;
   recordLabel: string;
   expiresOn: BizDate;
@@ -162,8 +177,20 @@ export interface HandoverAck {
   note?: string;
 }
 
-export type ImportSheet = "lessor_contracts" | "buildings" | "workers" | "vehicles" | "assignments" | "stays" | "advances";
-export interface ImportErrorRow { row: number; key: string; messages: string[]; raw: Record<string, string>; }
+export type ImportSheet =
+  | "lessor_contracts"
+  | "buildings"
+  | "workers"
+  | "vehicles"
+  | "assignments"
+  | "stays"
+  | "advances";
+export interface ImportErrorRow {
+  row: number;
+  key: string;
+  messages: string[];
+  raw: Record<string, string>;
+}
 export interface ImportJob {
   id: string;
   sheet: ImportSheet;
@@ -185,7 +212,11 @@ export interface AssignmentAuditEntry {
   id: string;
   at: string;
   user: string;
-  type: "driver_client" | "driver_vehicle" | "labour_placement" | "housing_occupancy";
+  type:
+    | "driver_client"
+    | "driver_vehicle"
+    | "labour_placement"
+    | "housing_occupancy";
   workerId?: string;
   vehicleId?: string;
   clientId?: string;

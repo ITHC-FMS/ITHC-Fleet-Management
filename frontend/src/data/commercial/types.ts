@@ -2,7 +2,11 @@ import type { BizDate } from "@/lib/dates";
 import type { Fils } from "@/lib/money";
 
 /** Ratios are stored as integer hundredths (200 = 2.00x) so no floats are involved. */
-export interface Thresholds { id: "thresholds"; approvalMultiple: number; escalateMultiple: number; }
+export interface Thresholds {
+  id: "thresholds";
+  approvalMultiple: number;
+  escalateMultiple: number;
+}
 
 export type ApprovalStatus = "pending" | "approved" | "declined";
 export interface ContractApproval {
@@ -52,10 +56,31 @@ export interface CashCollection {
   version: number;
 }
 
-export interface Zone { id: string; name: string; area: string; status: "active" | "inactive"; version: number; }
-export interface Store { id: string; name: string; clientId: string; zoneId: string; address: string; status: "active" | "inactive"; version: number; }
+export interface Zone {
+  id: string;
+  name: string;
+  area: string;
+  status: "active" | "inactive";
+  version: number;
+}
+export interface Store {
+  id: string;
+  name: string;
+  clientId: string;
+  zoneId: string;
+  address: string;
+  status: "active" | "inactive";
+  version: number;
+}
 
-export type AuditAction = "create" | "update" | "delete" | "approve" | "decline" | "override" | "reopen";
+export type AuditAction =
+  | "create"
+  | "update"
+  | "delete"
+  | "approve"
+  | "decline"
+  | "override"
+  | "reopen";
 export interface AuditEntry {
   id: string;
   /** "YYYY-MM-DD HH:mm" */
@@ -72,8 +97,17 @@ export interface AuditEntry {
   after?: string;
 }
 
-export type CostType = "rental_charge" | "instalment" | "maintenance" | "fuel" | "fine" | "accommodation" | "insurance" | "other";
-export type CostTarget = "vehicle" | "worker" | "client" | "property" | "company";
+export type CostType =
+  | "rental_charge"
+  | "instalment"
+  | "maintenance"
+  | "fuel"
+  | "fine"
+  | "accommodation"
+  | "insurance"
+  | "other";
+export type CostTarget =
+  "vehicle" | "worker" | "client" | "property" | "company";
 export interface CostRecord {
   id: string;
   date: BizDate;
@@ -155,4 +189,7 @@ export interface TcoProfile {
   lienHolder: string;
 }
 
-export interface WorkerState { id: string; since: BizDate; }
+export interface WorkerState {
+  id: string;
+  since: BizDate;
+}

@@ -11,5 +11,9 @@ export default function Home() {
     if (user === undefined) return;
     router.replace(user ? `/${user.roleSlug}` : "/login");
   }, [user, router]);
-  return <div className="grid min-h-screen place-items-center text-sm text-muted-foreground">Loading…</div>;
+  return (
+    <div className="grid min-h-screen place-items-center text-sm text-muted-foreground">
+      Loading…
+    </div>
+  );
 }

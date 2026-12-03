@@ -5,6 +5,7 @@ Project: ITHC Fleet Operations Platform frontend (Next.js 16 / React 19 / Tailwi
 IMPORTANT: Next.js here has breaking changes. `AGENTS.md` says to read `node_modules/next/dist/docs/` before writing Next-specific code. Screens are plain client components, so you mostly need React, but check the docs if you use any Next API.
 
 ## What already exists (do not rebuild, do not edit)
+
 - `src/config/**` : role/page config. Each page has `requirements[]`, `future[]`, `shell`. READ the config for every page you own: its requirements are your build checklist. NEVER edit requirement text, reorder, add or remove requirements.
 - `PAGE_MAP.txt` : every `role/page` key, its `source` (shared base page or `-`), read-only flag, requirement count. Find the keys you own from your assignment.
 - `src/screens/registry.ts` : looks up a screen by `"<role>/<page>"` first, then by the page's `source` (e.g. `"operations/orders"`). Register shared screens by SOURCE key so every role that reuses the page gets it; register by role key when a page is role-specific. Screens receive `ScreenProps {role, page, readOnly, editedBy}` (see `src/screens/types.ts`). When `readOnly` is true: show `<ReadOnlyBanner editedBy>` and hide all create/edit/delete actions.
@@ -13,6 +14,7 @@ IMPORTANT: Next.js here has breaking changes. `AGENTS.md` says to read `node_mod
 - `src/lib/money.ts`: money is integer FILS everywhere. Use `formatKD(fils)` (always 3 decimals), `parseKD`, `formatFils`. NEVER use floats for money. `src/lib/dates.ts`: business dates are `"YYYY-MM-DD"` strings; `TODAY = "2026-11-09"` is the demo's fixed today; `addDays, daysBetween, fmtDate, overlaps`. `src/lib/auth.ts`: `useSession()` gives the demo user.
 
 ## Rules
+
 1. Only create/edit files inside YOUR area: `src/screens/<area>/**`, `src/data/<area>/**`, `src/services/<area>/**` (optional), and `src/config/status/<area>.ts`. Do NOT touch any other file. If you think a shared file needs a change, do not make it; describe it in your final report.
 2. Do NOT import from another area's `src/screens/**` or `src/data/<other-area>/**` (areas are built in parallel; those files may not exist yet). Cross-area numbers must be derived from core collections or from your own area's seeded mock data. Note any resulting inconsistency in your report.
 3. Every page you own gets a complete screen: realistic seeded mock data (enough rows to feel real: 15 to 40, plus edge cases such as an expired item, a conflict, a negative margin), list/filters/search, detail view, create/edit forms that actually save to the collection (via `FormSheet`), validation, and the page's specific actions. Behaviour must follow the requirement texts and the spec (e.g. date-ranged assignments with inclusive end dates and overlap detection, contract versions instead of edits, audit entries with a mandatory reason where the spec says so, optimistic-locking `version` check on edit forms, KD with 3 decimals, config-driven rates).

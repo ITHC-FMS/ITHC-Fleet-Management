@@ -6,7 +6,10 @@ import { PageHeader } from "@/components/app/page-header";
 export default function AllModules() {
   return (
     <div className="space-y-2">
-      <PageHeader title="All Modules" description="Open any role's pages to monitor the business. Everything reached from here is read-only; your only approval action is on Contract Approvals." />
+      <PageHeader
+        title="All Modules"
+        description="Open any role's pages to monitor the business. Everything reached from here is read-only; your only approval action is on Contract Approvals."
+      />
     </div>
   );
 }
