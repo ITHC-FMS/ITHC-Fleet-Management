@@ -45,7 +45,10 @@ export const commercialStatus: StatusMap = {
   "operations/documents": built({
     3: "Expiry dates are shown with expiring/expired badges here, but nothing is pushed to the Compliance Watchlist screen.",
   }),
-  "admin/contracts": built(CONTRACT_NOTES),
+  "admin/contracts": built({
+    2: CONTRACT_NOTES[1],
+    3: CONTRACT_NOTES[2],
+  }),
   "admin/audit-log": built(AUDIT_NOTES),
   "operations/stores": built({
     1: "Stores and zones are maintained here; the schedule screen does not yet read them to schedule drivers against stores.",

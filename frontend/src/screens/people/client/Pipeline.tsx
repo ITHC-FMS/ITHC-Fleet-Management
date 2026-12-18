@@ -9,18 +9,11 @@ import { PageHeader, ReadOnlyBanner } from "@/components/app/page-header";
 import { StatusBadge, prettify } from "@/components/app/status-badge";
 import { Tabs } from "@/components/app/tabs";
 import { Button } from "@/components/ui/button";
-import {
-  clients,
-  contracts,
-  workers,
-  type Client,
-  type Contract,
-} from "@/data/core";
+import { clients, workers } from "@/data/core";
 import {
   escalations,
   opportunities,
   peopleSettings,
-  seatRequirements,
   useSettings,
   type Opportunity,
   type Stage,
@@ -33,6 +26,7 @@ import {
   multipleX100,
 } from "@/data/people/calc";
 import { placements } from "@/data/people";
+import { signedOpps } from "@/data/commercial";
 import { addDays, daysBetween, fmtDate, TODAY } from "@/lib/dates";
 import { formatKD, parseKD } from "@/lib/money";
 import type { ScreenProps } from "@/screens/types";
@@ -70,7 +64,6 @@ export default function Pipeline({ readOnly, editedBy }: ScreenProps) {
   const actor = useActor();
   const opps = opportunities.useAll();
   const clientList = clients.useAll();
-  const cons = contracts.useAll();
   const ws = workers.useAll();
   const plc = placements.useAll();
   const esc = escalations.useAll();
@@ -79,7 +72,6 @@ export default function Pipeline({ readOnly, editedBy }: ScreenProps) {
   const [errs, setErrs] = useState<string[]>([]);
   const [msg, setMsg] = useState<string>("");
   const [cfg, setCfg] = useState<{ a: string; b: string } | null>(null);
-  const [apprRef, setApprRef] = useState("");
 
   const cname = useMemo(
     () => new Map(clientList.map((c) => [c.id, c.name])),
@@ -297,39 +289,6 @@ export default function Pipeline({ readOnly, editedBy }: ScreenProps) {
     setDraft(null);
   };
 
-  const patch = async (o: Opportunity, p: Partial<Opportunity>) =>
-    opportunities.save({ ...o, ...p, version: o.version + 1 });
-
-  const requestApproval = async () => {
-    if (!current) return;
-    await patch(current, { approval: "requested" });
-    await escalations.save({
-      id: escalations.nextId("esc"),
-      kind: "gate_approval",
-      refId: current.id,
-      date: TODAY,
-      by: actor,
-      note: `Written approval requested from the Group CEO at ${fmtX(multipleX100(current))} for ${nameOf(current)}`,
-    });
-    setMsg("Approval request recorded for the Group CEO.");
-  };
-  const recordApproval = async () => {
-    if (!current) return;
-    if (!apprRef.trim()) {
-      setErrs([
-        "Enter the reference of the written approval (for example the file name)",
-      ]);
-      return;
-    }
-    await patch(current, {
-      approval: "approved",
-      approvalRef: apprRef.trim(),
-      approvalDate: TODAY,
-    });
-    setApprRef("");
-    setErrs([]);
-    setMsg("Written approval recorded.");
-  };
   const escalateNow = async () => {
     if (!current) return;
     await escalations.save({
@@ -343,93 +302,32 @@ export default function Pipeline({ readOnly, editedBy }: ScreenProps) {
     setMsg("Escalation recorded; next one is due in 7 days.");
   };
 
+  /** Marking signed hands the opportunity to the Operations Manager, who creates the client and contract. */
   const sign = async () => {
     if (!current || !draft) return;
     const e = validate(draft);
-    const gate = gateOf(current, settings);
-    if (gate !== "ok" && current.approval !== "approved")
-      e.push(
-        `At ${fmtX(multipleX100(current))} (below ${fmtX(settings.gateApprovalX100)}) written approval is required before this can be signed`,
-      );
     setErrs(e);
     if (e.length) return;
-    // client record: create for a prospect
-    let clientId = current.clientId;
-    if (!clientId) {
-      const nm = current.prospectName ?? "New client";
-      const cl: Client = {
-        id: `cli-${nm
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "")}`,
-        name: nm,
-        legalName: nm,
-        model:
-          current.contractType === "hourly"
-            ? "Labour supply (hourly)"
-            : "Labour supply",
-        contactName: "",
-        contactPhone: "",
-      };
-      await clients.save(cl);
-      clientId = cl.id;
-    }
-    const abbr = (cname.get(clientId) ?? current.prospectName ?? "NEW")
-      .replace(/[^A-Za-z]/g, "")
-      .slice(0, 4)
-      .toUpperCase();
-    const id = contracts.nextId("con");
-    const to = addDays(current.startDate, 364);
-    const contract: Contract = {
-      id,
-      contractNo: `CT-${abbr}-${String(cons.filter((c) => c.clientId === clientId).length + 1).padStart(2, "0")}`,
-      version: 1,
-      clientId,
-      ownerCompanyId: "cmp-ithc",
+    await signedOpps.save({
+      id: signedOpps.nextId("sig"),
+      name: nameOf(current),
+      clientId: current.clientId,
       pricingModel: current.contractType,
-      validFrom: current.startDate,
-      validTo: to,
-      seatsContracted: current.heads,
-      volumeFloor: Math.ceil(current.heads * 0.9),
-      status: "draft",
-      rates:
-        current.contractType === "hourly"
-          ? [
-              {
-                key: "hour",
-                label: "Per hour",
-                unit: "hour",
-                amount: Math.round(current.revenuePerHead / 208),
-              },
-            ]
-          : [
-              {
-                key: "monthly",
-                label: "Monthly fee per head",
-                unit: "head/month",
-                amount: current.revenuePerHead,
-              },
-            ],
-    };
-    await contracts.save(contract);
-    await seatRequirements.save({
-      id: seatRequirements.nextId("seat"),
-      contractId: id,
-      from: current.startDate,
-      to,
       heads: current.heads,
-      volumeFloor: contract.volumeFloor!,
-      note: `From opportunity ${current.id}`,
+      revenuePerHead: current.revenuePerHead,
+      startDate: current.startDate,
+      signedBy: actor,
+      signedAt: TODAY,
+      status: "awaiting_contract",
     });
     await opportunities.save({
       ...current,
       stage: "signed",
-      convertedContractId: id,
       version: current.version + 1,
     });
     setDraft(null);
     setMsg(
-      `${nameOf(current)} signed. Draft contract ${contract.contractNo} created and handed to the Operations Manager to activate; seat requirement added.`,
+      `${nameOf(current)} marked as signed and handed to the Operations Manager, who creates the contract${current.clientId ? "" : " and the client record"}.`,
     );
   };
 
@@ -817,36 +715,11 @@ export default function Pipeline({ readOnly, editedBy }: ScreenProps) {
                             )}
                       </b>
                     </p>
-                    <div className="flex flex-wrap gap-2">
-                      {sheetOpp.approval === "none" && (
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={requestApproval}
-                        >
-                          Request written approval from Group CEO
-                        </Button>
-                      )}
-                      {sheetOpp.approval !== "approved" && (
-                        <span className="flex items-center gap-2">
-                          <Input
-                            className="w-56"
-                            placeholder="Approval reference / file name"
-                            value={apprRef}
-                            onChange={(e) => setApprRef(e.target.value)}
-                          />
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={recordApproval}
-                          >
-                            Record approval
-                          </Button>
-                        </span>
-                      )}
-                    </div>
+                    <p className="text-muted-foreground">
+                      The Operations Manager requests the Group CEO&apos;s
+                      approval from Signed Opportunities; the contract stays
+                      blocked until it is granted.
+                    </p>
                   </>
                 )}
                 {gate === "escalate" && (

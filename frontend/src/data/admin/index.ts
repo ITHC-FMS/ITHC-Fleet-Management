@@ -40,6 +40,15 @@ export * from "./tiers";
 export { PERM_ROLES } from "./seed-users";
 export { SUPERVISOR_SITES, isWeekend } from "./seed-field";
 
+export interface GoLiveLock {
+  id: "golive";
+  locked: boolean;
+  lockedBy?: string;
+  lockedAt?: string;
+}
+export const goLiveLock = defineCollection<GoLiveLock>("ad.golive", () => [
+  { id: "golive", locked: false },
+]);
 export const managedUsers = defineCollection<ManagedUser>(
   "admin.users",
   seedManagedUsers,

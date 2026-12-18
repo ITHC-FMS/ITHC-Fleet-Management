@@ -75,7 +75,7 @@ export const client: Role = {
           "p1",
         ),
         r(
-          "Opportunity converts into a CompanyClientContract on signature",
+          "Marking an opportunity signed hands it to the Operations Manager, who creates the client and contract",
           "§5.4",
           "p1",
         ),

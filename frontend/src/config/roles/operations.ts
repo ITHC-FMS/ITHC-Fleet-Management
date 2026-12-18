@@ -10,7 +10,7 @@ export const operations: Role = {
   slug: "operations",
   title: "Operations Manager",
   count: "1 user",
-  use: "Runs the business day to day: orders, assignments, payroll, client contracts, revenue, reconciliation and cash, reports and marketplace performance.",
+  use: "Runs the business day to day: orders, assignments, payroll, clients and their contracts, revenue, reconciliation and cash, reports and marketplace performance.",
   layout: "desktop",
   pages: [
     {
@@ -128,7 +128,7 @@ export const operations: Role = {
         ),
         r("Bonus rates entered in fils", "§0, §7.6"),
         r(
-          "HR enters the initial values at onboarding; only the Operations Manager edits them afterwards",
+          "Only the Operations Manager enters and edits these values; HR does not enter pay parameters at onboarding",
           "decision",
         ),
         r("Every change recorded in the audit log with a reason", "§5.5"),
@@ -177,11 +177,12 @@ export const operations: Role = {
         ],
       },
     },
+    pick("operations", "clients"),
     pick("operations", "contracts", {
       patch: { title: "Clients & Contracts" },
       extra: [
         r(
-          "Client records are created by Company Admin; the Operations Manager selects an existing client",
+          "Client records are created by the Operations Manager on the Clients page; Company Admin can view them",
           "decision",
         ),
         r(

@@ -42,7 +42,9 @@ export default function SignedScreen({ role }: { role: string }) {
     {
       key: "client",
       header: "Client",
-      value: (s) => cl.find((c) => c.id === s.clientId)?.name,
+      value: (s) =>
+        cl.find((c) => c.id === s.clientId)?.name ??
+        "New client: add it on Clients",
     },
     {
       key: "type",

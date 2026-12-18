@@ -8,7 +8,7 @@ import { Field, Input, Select } from "@/components/app/fields";
 import { StatusBadge } from "@/components/app/status-badge";
 import { companies } from "@/data/core";
 import type { Worker, WorkerRole } from "@/data/entities";
-import { parseKD, formatKD } from "@/lib/money";
+import { parseKD } from "@/lib/money";
 import { TODAY } from "@/lib/dates";
 import { STATUS_KEYS, STATUS_LABEL } from "@/data/ops/statuses";
 import {
@@ -37,13 +37,7 @@ const ROLES: WorkerRole[] = [
   "service",
   "admin",
 ];
-const STEPS = [
-  "Identity",
-  "Role & employment",
-  "Driver details",
-  "Compensation",
-  "Review",
-];
+const STEPS = ["Identity", "Role & employment", "Driver details", "Review"];
 
 export function WorkerWizard({ onClose }: { onClose: () => void }) {
   const names = useNames();
@@ -83,7 +77,7 @@ export function WorkerWizard({ onClose }: { onClose: () => void }) {
     vehicleTypes: ["car"] as ("car" | "bike")[],
     riderId: "",
     batch: "",
-    base: "180",
+    base: "0",
     overtime: "0",
     food: def("food"),
     accom: def("accommodation"),
@@ -104,13 +98,6 @@ export function WorkerWizard({ onClose }: { onClose: () => void }) {
       );
     if (cur === "Role & employment" && f.roles.length === 0)
       return setErr("Choose at least one role.");
-    if (cur === "Compensation") {
-      for (const k of ["base", "overtime", "food", "accom"] as const)
-        if (!Number.isFinite(parseKD(f[k])) || parseKD(f[k]) < 0)
-          return setErr(
-            "Compensation amounts must be valid KD values (3 decimals).",
-          );
-    }
     setStep(step + 1);
   };
 
@@ -461,66 +448,6 @@ export function WorkerWizard({ onClose }: { onClose: () => void }) {
           </Field>
         </div>
       )}
-      {cur === "Compensation" && (
-        <div className="space-y-2">
-          <p className="text-xs text-muted-foreground">
-            Initial values only. After onboarding, only the Operations Manager
-            changes these (Pay Parameters), with an audit reason.
-          </p>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label="Base salary (KD)">
-              <Input
-                value={f.base}
-                onChange={(e) => set({ base: e.target.value })}
-                inputMode="decimal"
-              />
-            </Field>
-            <Field label="Overtime component (KD)">
-              <Input
-                value={f.overtime}
-                onChange={(e) => set({ overtime: e.target.value })}
-                inputMode="decimal"
-              />
-            </Field>
-            <Field label="Food allowance (KD)">
-              <Input
-                value={f.food}
-                onChange={(e) => set({ food: e.target.value })}
-                inputMode="decimal"
-              />
-            </Field>
-            <Field label="Accommodation allowance max (KD)">
-              <Input
-                value={f.accom}
-                onChange={(e) => set({ accom: e.target.value })}
-                inputMode="decimal"
-              />
-            </Field>
-            <Field label="Monthly order target">
-              <Input
-                value={f.target}
-                onChange={(e) => set({ target: e.target.value })}
-                inputMode="numeric"
-              />
-            </Field>
-            <div />
-            <Field label="Incentive above target (fils/order)">
-              <Input
-                value={f.above}
-                onChange={(e) => set({ above: e.target.value })}
-                inputMode="numeric"
-              />
-            </Field>
-            <Field label="Incentive below target (fils/order)">
-              <Input
-                value={f.below}
-                onChange={(e) => set({ below: e.target.value })}
-                inputMode="numeric"
-              />
-            </Field>
-          </div>
-        </div>
-      )}
       {cur === "Review" && (
         <div className="space-y-2 text-sm">
           <p>
@@ -544,9 +471,9 @@ export function WorkerWizard({ onClose }: { onClose: () => void }) {
               .join(", ") || "none yet (allowed)"}
           </p>
           <p>
-            Base {formatKD(parseKD(f.base) || 0)} + overtime{" "}
-            {formatKD(parseKD(f.overtime) || 0)} · initial status{" "}
-            <StatusBadge>{STATUS_LABEL[f.status]}</StatusBadge>
+            Initial status <StatusBadge>{STATUS_LABEL[f.status]}</StatusBadge>.
+            Salary and pay parameters are set afterwards by the Operations
+            Manager (Pay Parameters).
           </p>
           <Notice tone="info">
             On create the system generates a fixed username from the name,

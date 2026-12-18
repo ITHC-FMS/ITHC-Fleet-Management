@@ -86,7 +86,7 @@ export const hr: Role = {
       ],
       extra: [
         r(
-          "Initial pay parameters entered at onboarding; later changes are made by the Operations Manager",
+          "Pay parameters and salary are not entered at onboarding; the Operations Manager sets them on Pay Parameters",
           "decision",
         ),
         r(
