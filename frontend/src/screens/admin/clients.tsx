@@ -7,11 +7,12 @@ import { DataTable, type Column } from "@/components/app/data-table";
 import { Field, Input, Select } from "@/components/app/fields";
 import { FormSheet } from "@/components/app/form-sheet";
 import { PageHeader, ReadOnlyBanner } from "@/components/app/page-header";
-import { StatusBadge } from "@/components/app/status-badge";
+import { StatusBadge, prettify, toneFor } from "@/components/app/status-badge";
 import { Tabs } from "@/components/app/tabs";
 import { Button } from "@/components/ui/button";
 import { clients, contracts, type Client } from "@/data/core";
 import { audit, clientMeta, type ClientMeta } from "@/data/admin";
+import { fmtDate } from "@/lib/dates";
 import type { ScreenProps } from "../types";
 import {
   AuditTrail,
@@ -40,7 +41,11 @@ const blank = {
   reason: "",
 };
 
-export default function ClientsScreen({ readOnly, editedBy }: ScreenProps) {
+export default function ClientsScreen({
+  role,
+  readOnly,
+  editedBy,
+}: ScreenProps) {
   const cls = clients.useAll();
   const metas = clientMeta.useAll();
   const cons = contracts.useAll();
@@ -133,7 +138,7 @@ export default function ClientsScreen({ readOnly, editedBy }: ScreenProps) {
         detail: `${f.name.trim()}, legal entity ${f.legalName.trim()}`,
       });
       banner.ok(
-        `${f.name.trim()} added. The Operations Manager adds contracts and rates.`,
+        `${f.name.trim()} added. Create its contracts and rates on Clients & Contracts.`,
       );
     } else {
       const r = edit as Row;
@@ -186,7 +191,7 @@ export default function ClientsScreen({ readOnly, editedBy }: ScreenProps) {
       return setErr(CONFLICT);
     if (r.meta.active && r.contractCount > 0)
       return setErr(
-        `${r.contractCount} active contract(s) exist. The Operations Manager must end them before the client can be deactivated.`,
+        `${r.contractCount} active contract(s) exist. End them on Clients & Contracts before deactivating the client.`,
       );
     await clientMeta.save({
       ...r.meta,
@@ -233,12 +238,70 @@ export default function ClientsScreen({ readOnly, editedBy }: ScreenProps) {
     },
   ];
   const cur = edit && edit !== "new" ? edit : null;
+  const contractsHref = `/${role === "admin" ? "admin" : "operations"}/contracts`;
+  const curContracts = cur
+    ? cons
+        .filter((k) => k.clientId === cur.id)
+        .sort(
+          (a, b) =>
+            a.contractNo.localeCompare(b.contractNo) || b.version - a.version,
+        )
+    : [];
+  const contractList = cur && (
+    <div className="space-y-2">
+      <h3 className="text-sm font-medium">
+        Contracts ({new Set(curContracts.map((k) => k.contractNo)).size})
+      </h3>
+      {curContracts.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          No contracts for this client yet.
+        </p>
+      ) : (
+        <table className="w-full text-sm">
+          <thead className="text-xs text-muted-foreground">
+            <tr>
+              <th className="py-1 text-start">Contract</th>
+              <th className="text-start">Model</th>
+              <th className="text-start">Valid</th>
+              <th className="text-start">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {curContracts.map((k) => (
+              <tr key={k.id} className="border-t">
+                <td className="py-1">
+                  {k.contractNo} v{k.version}
+                </td>
+                <td>{prettify(k.pricingModel)}</td>
+                <td>
+                  {fmtDate(k.validFrom)} –{" "}
+                  {k.validTo ? fmtDate(k.validTo) : "open"}
+                </td>
+                <td>
+                  <StatusBadge tone={toneFor(k.status)}>
+                    {prettify(k.status)}
+                  </StatusBadge>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <Link href={contractsHref} className="text-sm underline">
+        {readOnly ? "Open contracts" : "Open contracts and rates"}
+      </Link>
+    </div>
+  );
 
   return (
     <div className="space-y-4">
       <PageHeader
         title="Clients"
-        description="Customer platforms and brands. Contracts, rates and revenue are managed by the Operations Manager."
+        description={
+          readOnly
+            ? "Customer platforms and brands, with their contracts. Clients are created and edited by the Operations Manager."
+            : "Customer platforms and brands. Add a client here, then create its contracts and rates on Clients & Contracts."
+        }
         actions={
           !readOnly && (
             <Button onClick={() => open("new")}>
@@ -258,7 +321,7 @@ export default function ClientsScreen({ readOnly, editedBy }: ScreenProps) {
               <DataTable
                 rows={rows}
                 columns={cols}
-                onRowClick={readOnly ? undefined : open}
+                onRowClick={open}
                 exportName="clients"
                 searchPlaceholder="Search clients"
               />
@@ -272,7 +335,7 @@ export default function ClientsScreen({ readOnly, editedBy }: ScreenProps) {
         ]}
       />
       <FormSheet
-        open={!!edit}
+        open={!!edit && !readOnly}
         onOpenChange={(o) => !o && setEdit(null)}
         title={cur ? `Edit ${cur.name}` : "Add client"}
         onSubmit={save}
@@ -346,9 +409,43 @@ export default function ClientsScreen({ readOnly, editedBy }: ScreenProps) {
                 {cur.meta.active ? "Deactivate" : "Reactivate"}
               </Button>
             </div>
-            <Link href="/operations/contracts" className="text-sm underline">
-              Open contracts and rates (Operations)
-            </Link>
+            {contractList}
+          </>
+        )}
+      </FormSheet>
+      <FormSheet
+        open={readOnly && !!cur}
+        onOpenChange={(o) => !o && setEdit(null)}
+        title={cur ? cur.name : ""}
+        description={cur ? `Legal entity for invoicing: ${cur.legalName}` : ""}
+        hideSubmit
+        wide
+      >
+        {cur && (
+          <>
+            <dl className="grid grid-cols-2 gap-2 text-sm">
+              <div>
+                <dt className="text-xs text-muted-foreground">Type</dt>
+                <dd>{cur.meta.type}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">Status</dt>
+                <dd>{cur.meta.active ? "Active" : "Inactive"}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">Contact</dt>
+                <dd>
+                  {cur.contactName} {cur.contactPhone}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">
+                  Linked stores / zones
+                </dt>
+                <dd>{cur.meta.linkedSites.join(", ") || "—"}</dd>
+              </div>
+            </dl>
+            {contractList}
           </>
         )}
       </FormSheet>

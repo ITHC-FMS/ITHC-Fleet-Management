@@ -38,7 +38,7 @@ export const client: Role = {
           "p1",
         ),
         r(
-          "Request written approval from the Group CEO below 2.0×",
+          "Below 2.0× the gate status is shown; the Operations Manager, not this role, requests the Group CEO's approval",
           "§7.14, decision",
           "p1",
         ),

@@ -7,10 +7,13 @@ const alertsSeeded =
 /** Written by the admin agent: one entry per "<role>/<page>" it built. */
 export const adminStatus: StatusMap = {
   "admin/home": built({
-    4: "Links to the Contracts and Documents pages (owned elsewhere); editing and audit happen there, not on this page",
+    4: "Links to the read-only Contracts and Documents pages; editing is done by their owners",
+  }),
+  "operations/clients": built({
+    3: "Linked stores and zones are free-text names on the client, not linked to the Operations Stores & Zones records",
   }),
   "admin/clients": built({
-    3: "Linked stores and zones are free-text names on the client, not linked to the Operations Stores & Zones records",
+    4: "Linked stores and zones are free-text names on the client, not linked to the Operations Stores & Zones records",
   }),
   "admin/users": built({
     7: `Must-change flag is stored and shown (with expiry); enforcement at sign-in needs a real backend (${DEMO})`,

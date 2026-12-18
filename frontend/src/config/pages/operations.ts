@@ -193,6 +193,36 @@ export const operations: Role = {
       },
     },
     {
+      slug: "clients",
+      title: "Clients",
+      summary: "Add and edit the customer platforms and brands ITHC serves.",
+      ref: "§5.4",
+      phase: "phase1",
+      requirements: [
+        r(
+          "Add, edit and deactivate clients (Americana, Talabat, Keeta and others)",
+          "§5.4, decision",
+        ),
+        r("Client carries the legal entity name used for invoicing", "§5.4"),
+        r(
+          "Contracts and rates for a client are created on Clients & Contracts; a contract can only be created for an existing client",
+          "decision",
+        ),
+        r(
+          "Stores and zones are linked to a client where the client model needs them",
+          "§5.5",
+        ),
+        r("Audit log on every client change", "§5.5"),
+        r("Optimistic locking", "§8.2"),
+        r("Each client shows its contracts and their versions", "§5.4"),
+      ],
+      future: [],
+      shell: {
+        columns: ["Client", "Legal entity", "Type", "Contracts", "Status"],
+        actions: ["Add client"],
+      },
+    },
+    {
       slug: "contracts",
       title: "Client Contracts",
       summary: "The configuration heart of the system. Date-versioned.",
@@ -601,9 +631,12 @@ export const operations: Role = {
           "Upload spreadsheet or CSV → map columns → preview → validate → commit",
           "§7.11",
         ),
-        r("Used for drivers, vehicles, orders, deductions and fuel", "§7.11"),
         r(
-          "260 drivers and their vehicles must be migrated on day one",
+          "Operations imports orders, deductions and fuel; drivers and vehicles are loaded once by Admin's Go-Live Import, then maintained by HR and Fleet",
+          "§7.11, decision",
+        ),
+        r(
+          "260 drivers and their vehicles must be migrated on day one, through the Admin Go-Live Import",
           "§7.11",
         ),
         r(

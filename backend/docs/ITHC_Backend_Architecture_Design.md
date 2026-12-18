@@ -335,18 +335,35 @@ Design:
 | Role | Spec scope |
 |---|---|
 | Principal / Owner | Margin, utilisation, cost control, cross-company view |
-| Operations Manager (COO) | Order entry, payroll runs, driver records, client contracts |
+| Operations Manager (COO) | Order entry, payroll runs, pay parameters and salary, driver-to-client assignments, orders/deductions/fuel imports. **Creates and edits clients (`clients.edit`) and contracts (`contracts.edit`), converts signed opportunities, and is the only role that requests CEO approval.** |
 | Handover desk staff | Vehicle out/in events and inspections, **own desk's vehicles only** |
 | Fleet / service team | Damaged vehicles, service, return to fleet |
 | Housing / HR administrator | Properties, occupancy, leases, worker documents |
 | Client & deployment manager | Pipeline, contact log, seat-fill, bench; does **not** approve contracts |
 | Site supervisor | Attendance for placed workers at **own site**; may be a restricted client contact |
 | Worker | Minimal read-only access to **own** data |
-| Administrator | Create/deactivate users, assign roles and accessible companies (§7.12) |
+| Administrator | Create/deactivate manager users, assign roles and accessible companies (§7.12), edit the permission matrix, run the one-off go-live import. **View-only everywhere else**, including clients, contracts and documents. |
+
+### 6.2a One owner per action
+
+Every write action has exactly one owning role; every other role is view-only. The permission matrix is seeded to match and enforced in the application service.
+
+| Action | Sole owner | Others |
+|---|---|---|
+| Clients, contracts, contract versions | Operations Manager | Admin, CEO, Client Manager: view |
+| Pay parameters and salary | Operations Manager | HR does not enter them at onboarding |
+| Request CEO approval below the economics gate | Operations Manager | Client Manager marks an opportunity signed; the gate status is shown to them |
+| Approve or decline | Group CEO | none |
+| Documents | The owner of each type (worker: HR; vehicle and lessor: Fleet; contract: Operations; building and stay: Housing) | Admin: view |
+| Workers and vehicles import | Admin go-live import (one-off, then locked) | Operations imports orders, deductions and fuel only |
+| Worker, vehicle and desk users, supervisors | HR, Fleet, Fleet, Housing respectively | Admin creates managers only |
+
+A signed opportunity creates a `signed_opportunity` record (status `awaiting_contract`); it never creates a client or contract itself. The Operations Manager creates the contract from it, and the API refuses a contract below the gate until a `contract_approval` is `approved`.
 
 ### 6.3 Three enforcement layers
 
 1. **Permissions.** A matrix stored as data (`payroll.approve`, `contracts.edit`, …) mapped to roles. Checked in the application service.
+   Client and contract ownership is a permission-matrix setting, not code: `clients.edit` and `contracts.edit` are granted to the Operations Manager only, and the Administrator and Group CEO hold the `view` level.
 2. **Company scope.** The access check resolves **independently** on the employing company, the contract-owning company and the client (§4). A driver employed by one company but working under a client contract owned by another is handled correctly. The repository layer injects the scope filter into every query so it cannot be forgotten.
 3. **Resource scope.** Desk operators see only vehicles homed at their desk; supervisors see only their site; workers see only themselves.
 

@@ -18,7 +18,7 @@ import { TODAY, daysBetween, fmtDate } from "@/lib/dates";
 import { Section } from "./shared";
 
 const LINKS = [
-  ["/admin/clients", "Clients", "Add and edit customer platforms"],
+  ["/admin/clients", "Clients", "View customer platforms and their contracts"],
   ["/admin/users", "Manager Users", "Onboard and offboard managers"],
   [
     "/admin/roles",

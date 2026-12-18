@@ -10,7 +10,7 @@ ceo/audit-log	principal/audit-log	rw	5req	Audit Log
 ceo/reports	operations/reports	RO	9req	Reports (read-only)
 ceo/all-modules	-	rw	4req	All Modules (read-only)
 admin/home	-	rw	5req	Home — Admin Overview
-admin/clients	-	rw	6req	Clients
+admin/clients	operations/clients	RO	8req	Clients (read-only)
 admin/users	-	rw	15req	Manager Users
 admin/roles	-	rw	9req	Roles & Permissions
 admin/company	-	rw	5req	Company Profile
@@ -19,8 +19,8 @@ admin/assignments	operations/assignments	RO	10req	Assignments (read-only)
 admin/vehicles	operations/vehicles	RO	10req	Vehicles (read-only)
 admin/assignment-audit	-	rw	4req	Assignment Audit Log
 admin/audit-log	principal/audit-log	rw	5req	Audit Log
-admin/contracts	operations/contracts	rw	11req	Client Contracts
-admin/documents	housing/documents	rw	9req	Documents
+admin/contracts	operations/contracts	RO	11req	Client Contracts
+admin/documents	housing/documents	RO	9req	Documents
 admin/watchlist	-	rw	8req	Compliance Watchlist
 admin/go-live-import	-	rw	9req	Go-Live Data Import
 admin/notifications	-	rw	7req	Notifications
@@ -34,6 +34,7 @@ operations/reports	operations/reports	rw	10req	Reports
 operations/performance	operations/performance	rw	7req	Marketplace Performance
 operations/workers	operations/workers	RO	11req	Workers (read-only)
 operations/commercial-overview	-	rw	6req	Commercial Overview
+operations/clients	operations/clients	rw	7req	Clients
 operations/contracts	-	rw	14req	Clients & Contracts
 operations/signed	-	rw	4req	Signed Opportunities
 operations/revenue	-	rw	11req	Revenue Engine

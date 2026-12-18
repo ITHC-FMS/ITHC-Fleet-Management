@@ -25,7 +25,7 @@ import WorkerVehicleScreen from "./worker-vehicle";
 /** Keys: "<role>/<page>" (role-specific) or "<poolRole>/<page>" source key from pick() (shared). */
 export const adminScreens: ScreenMap = {
   "admin/home": AdminHomeScreen,
-  "admin/clients": ClientsScreen,
+  "operations/clients": ClientsScreen,
   "admin/users": ManagerUsersScreen,
   "admin/roles": RolesScreen,
   "admin/company": CompanyScreen,
