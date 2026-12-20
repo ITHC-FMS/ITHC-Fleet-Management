@@ -11,7 +11,7 @@ export const admin: Role = {
   slug: "admin",
   title: "Company Admin",
   count: "1–2 users",
-  use: "Adds clients, onboards and offboards the seven manager roles, manages roles and permissions, and views workers, vehicles, assignments and their audit logs.",
+  use: "Views clients and their contracts, onboards and offboards the seven manager roles, manages roles and permissions, and views workers, vehicles, assignments and their audit logs.",
   layout: "desktop",
   pages: [
     {
@@ -35,42 +35,22 @@ export const admin: Role = {
           "§7.1a, decision",
         ),
         r(
-          "Admin can edit contracts and documents; every change is audited with a reason",
+          "Admin can view contracts and documents; they are edited by their owners",
           "decision",
         ),
       ],
       future: [],
       shell: { kpis: ["Active users", "Clients", "Users without a role"] },
     },
-    {
-      slug: "clients",
-      title: "Clients",
-      summary: "Add and edit the customer platforms and brands ITHC serves.",
-      ref: "§5.4",
-      phase: "phase1",
-      requirements: [
+    pick("operations", "clients", {
+      extra: [
         r(
-          "Add, edit and deactivate clients (Americana, Talabat, Keeta and others)",
-          "§5.4, Roles doc",
-        ),
-        r("Client carries the legal entity name used for invoicing", "§5.4"),
-        r(
-          "Contracts, rates and revenue for a client are managed by the Operations Manager",
+          "Admin can view clients and their contracts; clients are created and edited by the Operations Manager",
           "decision",
         ),
-        r(
-          "Stores and zones are linked to a client where the client model needs them",
-          "§5.5",
-        ),
-        r("Audit log on every client change", "§5.5"),
-        r("Optimistic locking", "§8.2"),
       ],
-      future: [],
-      shell: {
-        columns: ["Client", "Legal entity", "Type", "Contracts", "Status"],
-        actions: ["Add client"],
-      },
-    },
+      readOnlyBy: "Operations Manager",
+    }),
     {
       slug: "users",
       title: "Manager Users",
@@ -236,21 +216,11 @@ export const admin: Role = {
     },
     pick("principal", "audit-log"),
     pick("operations", "contracts", {
-      extra: [
-        r(
-          "Admin can modify contracts; every change is audited with a reason",
-          "decision",
-        ),
-      ],
+      readOnlyBy: "Operations Manager",
     }),
     pick("housing", "documents", {
       patch: { title: "Documents" },
-      extra: [
-        r(
-          "Admin can modify documents; every change is audited with a reason",
-          "decision",
-        ),
-      ],
+      readOnlyBy: "the document owners (HR, Fleet, Operations and Housing)",
     }),
     {
       ...complianceWatchlist,

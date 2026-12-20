@@ -8,14 +8,17 @@ import { KpiCard, KpiGrid } from "@/components/app/kpi-card";
 import { PageHeader } from "@/components/app/page-header";
 import { StatusBadge } from "@/components/app/status-badge";
 import { Button } from "@/components/ui/button";
-import { importJobs, type ImportJob } from "@/data/admin";
+import { goLiveLock, importJobs, type ImportJob } from "@/data/admin";
 import { formatKD } from "@/lib/money";
 import { ImportWizard, Reconciliation } from "./import/wizard";
 import { SPECS, specOf } from "./import/specs";
-import { Notice, Section } from "./shared";
+import { Notice, Section, useActor } from "./shared";
 
 export default function GoLiveImportScreen() {
   const jobs = importJobs.useAll();
+  const lock = goLiveLock.useAll()[0];
+  const locked = !!lock?.locked;
+  const actor = useActor();
   const [open, setOpen] = useState(false);
   const [sel, setSel] = useState<ImportJob | null>(null);
   const committed = new Set(
@@ -68,8 +71,39 @@ export default function GoLiveImportScreen() {
       <PageHeader
         title="Go-Live Data Import"
         description="One-off load of the existing Excel sheets. Staged: upload, map, validate, preview, then apply."
-        actions={<Button onClick={() => setOpen(true)}>Upload sheet</Button>}
+        actions={
+          locked ? undefined : (
+            <>
+              <Button onClick={() => setOpen(true)}>Upload sheet</Button>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      "Lock the go-live import? No more sheets can be uploaded or applied.",
+                    )
+                  )
+                    void goLiveLock.save({
+                      id: "golive",
+                      locked: true,
+                      lockedBy: actor,
+                      lockedAt: new Date().toISOString().slice(0, 16),
+                    });
+                }}
+              >
+                Lock after go-live
+              </Button>
+            </>
+          )
+        }
       />
+      {locked && (
+        <Notice>
+          Go-live import locked by {lock?.lockedBy} on {lock?.lockedAt}. Ongoing
+          data is maintained by HR (workers), Fleet (vehicles) and Operations
+          (orders, deductions, fuel).
+        </Notice>
+      )}
       <KpiGrid>
         <KpiCard
           label="Sheets applied"

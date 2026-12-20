@@ -33,6 +33,9 @@ import { Notice, parseDelimited, useActor, useNames } from "./shared";
 
 const STEPS = ["Upload", "Map columns", "Preview", "Validate", "Commit"];
 
+/** After go-live Operations imports only these; workers and vehicles are loaded once by Admin and then kept by HR and Fleet. */
+const OPS_TARGETS: TargetKey[] = ["orders", "deductions", "fuel"];
+
 export function ImportWizard({ fixedTarget }: { fixedTarget?: TargetKey }) {
   const names = useNames();
   const actor = useActor();
@@ -312,11 +315,13 @@ export function ImportWizard({ fixedTarget }: { fixedTarget?: TargetKey }) {
                 onChange={(e) => changeTarget(e.target.value as TargetKey)}
                 className="w-60"
               >
-                {(Object.keys(TARGETS) as TargetKey[]).map((k) => (
-                  <option key={k} value={k}>
-                    {TARGETS[k].label}
-                  </option>
-                ))}
+                {(Object.keys(TARGETS) as TargetKey[])
+                  .filter((k) => OPS_TARGETS.includes(k))
+                  .map((k) => (
+                    <option key={k} value={k}>
+                      {TARGETS[k].label}
+                    </option>
+                  ))}
               </Select>
             </Field>
           )}

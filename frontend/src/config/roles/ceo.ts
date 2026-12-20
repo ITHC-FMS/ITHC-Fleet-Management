@@ -58,7 +58,7 @@ export const ceo: Role = {
         r("Both thresholds are configurable", "§7.14", "p1"),
         r("Approval and its reason recorded in the audit log", "§5.5", "p1"),
         r(
-          "Requested by the Operations Manager and Client & Deployment; CEO approves or declines",
+          "Requested by the Operations Manager only; CEO approves or declines",
           "decision",
           "p1",
         ),

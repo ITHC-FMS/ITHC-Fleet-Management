@@ -51,7 +51,7 @@ export const peopleStatus: StatusMap = {
     4: "Role-to-module mapping is shown as an informational note; it does not switch modules on or off",
   }),
   "client/pipeline": built({
-    7: "The approval request is recorded here and the written approval reference is entered by hand; there is no approval screen on the Group CEO side",
+    7: "Gate status is shown only; the approval request is made by the Operations Manager on Signed Opportunities",
   }),
   "client/seat-fill": built(),
   "client/bench": built(),

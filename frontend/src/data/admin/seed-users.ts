@@ -268,6 +268,7 @@ export const seedPermissions = (): PermissionRow[] => [
   row("assignments", "Assignments", "vveevvnnvn"),
   row("vehicles", "Vehicles", "vvvevnnnvv"),
   row("lessors", "Lessors and lessor contracts", "vnvannnnnn"),
+  row("clients", "Clients", "vvennvnnnn"),
   row("contracts", "Client contracts and rates", "veannvnnnn"),
   row("revenue", "Revenue engine", "vnennvnnnn"),
   row("payroll", "Payroll run", "vnanvnnnnn"),
