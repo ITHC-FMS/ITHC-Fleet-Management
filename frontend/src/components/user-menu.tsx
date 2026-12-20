@@ -5,16 +5,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { resetAllDemoData } from "@/data/store";
 import { Button } from "@/components/ui/button";
+import { getRole } from "@/config";
 import { signOut, useSession } from "@/lib/auth";
 
-export function UserMenu({ roleTitle }: { roleTitle: string }) {
+export function UserMenu() {
   const user = useSession();
+  const roleTitle = user ? getRole(user.roleSlug)?.title : undefined;
   const router = useRouter();
   return (
     <div className="flex items-center gap-2">
       <div className="hidden text-end leading-tight sm:block">
-        <p className="text-sm font-medium">{user?.name ?? "…"}</p>
-        <p className="text-xs text-muted-foreground">{roleTitle} · Demo</p>
+        <p className="text-sm font-medium">{roleTitle ?? "…"}</p>
+        <p className="text-xs text-muted-foreground">Demo</p>
       </div>
       <Link
         href="/platform/rules"

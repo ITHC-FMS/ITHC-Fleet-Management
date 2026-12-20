@@ -24,7 +24,7 @@ export default async function RoleLayout({
           <Link href={`/${role.slug}`} className="font-semibold">
             ITHC Fleet Platform
           </Link>
-          <UserMenu roleTitle={role.title} />
+          <UserMenu />
         </header>
         <div className="flex flex-1 flex-col md:flex-row">
           <aside className="border-b p-3 md:w-60 md:shrink-0 md:border-b-0 md:border-e">
